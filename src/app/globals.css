@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", "Inter", Arial, sans-serif;
+
+  --color-ink: #24231f;
+  --color-paper: #f5f3ee;
+  --color-cream: #edeae1;
+  --color-stone: #d8d3c9;
+  --color-muted: #77736b;
+  --color-accent: #a58b6a;
+  --color-dark: #191916;
+
+  --gutter: 6vw;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    @apply border-stone;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "kern";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-normal;
+    letter-spacing: -0.01em;
+  }
+
+  /* Focus visibility for accessibility */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .container-nova {
+    width: 100%;
+    max-width: var(--container-max, 1440px);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  @media (max-width: 1024px) {
+    :root {
+      --gutter: 32px;
+    }
+  }
+  @media (max-width: 640px) {
+    :root {
+      --gutter: 20px;
+    }
+  }
+
+  .eyebrow {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-label text-muted;
+  }
+
+  .display-hero {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+  }
+
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-editorial);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background: var(--color-stone);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  /* Organic blob mask used for the hero feature image */
+  .blob-mask {
+    border-radius: 42% 58% 54% 46% / 52% 44% 56% 48%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

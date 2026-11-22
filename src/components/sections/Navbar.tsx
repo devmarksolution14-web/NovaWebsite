@@ -82,12 +82,12 @@ export function Navbar() {
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="nav-panel"
-            className="group inline-flex items-center gap-3 rounded-full py-1 pl-4 pr-1 text-ink"
+            className="group inline-flex items-center gap-3 rounded-full py-1 pl-4 pr-1 text-teal"
           >
             <span className="text-[13px] font-medium tracking-[0.02em]">Menu</span>
-            <span className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border border-ink/15 transition-colors duration-300 group-hover:bg-ink">
-              <span className="h-px w-4 bg-ink transition-colors duration-300 group-hover:bg-paper" />
-              <span className="h-px w-2.5 bg-ink transition-all duration-300 group-hover:w-4 group-hover:bg-paper" />
+            <span className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border border-teal/30 transition-colors duration-300 group-hover:bg-teal">
+              <span className="h-px w-4 bg-teal transition-colors duration-300 group-hover:bg-paper" />
+              <span className="h-px w-2.5 bg-teal transition-all duration-300 group-hover:w-4 group-hover:bg-paper" />
             </span>
           </button>
         </nav>
@@ -139,7 +139,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.55, ease: EASE }}
-              className="absolute right-0 top-0 flex h-[100dvh] w-full flex-col overflow-y-auto bg-dark text-paper sm:w-[460px] md:w-[540px]"
+              className="absolute right-0 top-0 flex h-[100dvh] w-full flex-col overflow-y-auto bg-teal-deep text-paper sm:w-[460px] md:w-[540px]"
             >
               <div className="flex items-center justify-between px-8 pt-8 sm:px-12">
                 <span className="text-[11px] font-semibold uppercase tracking-label text-paper/45">
@@ -149,7 +149,7 @@ export function Navbar() {
                   type="button"
                   onClick={close}
                   aria-label="Close menu"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-paper/15 text-paper transition-colors duration-300 hover:bg-paper hover:text-ink"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-paper/15 text-paper transition-colors duration-300 hover:bg-cyan hover:text-teal-deep"
                 >
                   <X size={18} strokeWidth={1.75} />
                 </button>
@@ -179,11 +179,11 @@ export function Navbar() {
                       onClick={close}
                       className="group flex items-baseline gap-3 py-1.5"
                     >
-                      <span className="font-display text-[clamp(2.1rem,6vw,3.1rem)] leading-tight text-paper transition-all duration-300 ease-editorial group-hover:translate-x-2 group-hover:text-accent">
+                      <span className="font-display text-[clamp(2.1rem,6vw,3.1rem)] leading-tight text-paper transition-all duration-300 ease-editorial group-hover:translate-x-2 group-hover:text-cyan">
                         {l.label}
                       </span>
                       {l.count !== undefined && (
-                        <span className="font-sans text-sm font-medium text-accent">
+                        <span className="font-sans text-sm font-medium text-cyan">
                           [{l.count}]
                         </span>
                       )}
@@ -206,10 +206,10 @@ export function Navbar() {
                 </p>
                 <a
                   href={`mailto:${site.email}`}
-                  className="group mt-3 inline-flex items-baseline gap-1.5 font-display text-[clamp(1.5rem,4vw,2rem)] text-paper transition-colors hover:text-accent"
+                  className="group mt-3 inline-flex items-baseline gap-1.5 font-display text-[clamp(1.5rem,4vw,2rem)] text-paper transition-colors hover:text-cyan"
                 >
                   {site.email}
-                  <span className="text-accent">+</span>
+                  <span className="text-cyan">+</span>
                 </a>
 
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-6">

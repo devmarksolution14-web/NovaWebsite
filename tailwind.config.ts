@@ -15,6 +15,10 @@ const config: Config = {
         "accent-deep": "#8A7254",
         dark: "#191916",
         "dark-soft": "#22221E",
+        // Brand palette from the Nova Decor logo (used in the navbar)
+        teal: "#137779",
+        "teal-deep": "#0C2B2C",
+        cyan: "#21BCEA",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],

@@ -107,6 +107,36 @@ export function Navbar() {
               onClick={close}
             />
 
+            {/* brand lockup (left) */}
+            <motion.div
+              aria-hidden
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 26 }}
+              transition={{ duration: 0.6, ease: EASE, delay: 0.2 }}
+              className="pointer-events-none absolute bottom-12 left-0 hidden px-[6vw] md:block"
+            >
+              <span
+                className="inline-flex items-start font-display font-semibold leading-none text-paper"
+                style={{ fontSize: "clamp(3rem,7vw,5.5rem)" }}
+              >
+                <span>N</span>
+                <span className="relative mx-[0.02em] inline-flex items-center justify-center">
+                  <span
+                    className="inline-block rounded-full border-[2px] border-accent"
+                    style={{ width: "0.6em", height: "0.6em" }}
+                  />
+                </span>
+                <span>VA</span>
+                <span className="ml-[0.1em] mt-[0.15em] font-sans text-[0.2em] font-medium text-paper/60">
+                  ©
+                </span>
+              </span>
+              <p className="mt-4 text-[14px] text-paper/55">
+                An interior design &amp; furniture studio.
+              </p>
+            </motion.div>
+
             {/* panel */}
             <motion.aside
               id="nav-panel"

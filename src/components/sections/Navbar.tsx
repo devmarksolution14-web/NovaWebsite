@@ -72,7 +72,7 @@ export function Navbar() {
               : "border-transparent bg-transparent",
           )}
         >
-          <Link href="#top" aria-label="NOVA — home" className="shrink-0">
+          <Link href="#top" aria-label="Nova Decor — home" className="shrink-0">
             <Wordmark />
           </Link>
 
@@ -119,7 +119,7 @@ export function Navbar() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/logo.jpg"
-                alt="NOVA"
+                alt="Nova Decor"
                 width={168}
                 height={168}
                 className="rounded-xl"

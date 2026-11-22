@@ -74,7 +74,7 @@ export function Philosophy() {
                   </div>
                 </div>
                 <blockquote className="mt-8 font-display text-[22px] leading-snug text-ink">
-                  “I started NOVA to design spaces that hold a life well —
+                  “I started Nova Decor to design spaces that hold a life well —
                   rooms you return to, not just admire. Every project is a
                   conversation before it is a drawing.”
                 </blockquote>

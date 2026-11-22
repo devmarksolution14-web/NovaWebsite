@@ -20,7 +20,7 @@ export function StudioIntro() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-8 max-w-md text-[15.5px] leading-relaxed text-muted text-pretty">
-              NOVA was founded on a simple belief: a well-designed space should
+              Nova Decor was founded on a simple belief: a well-designed space should
               feel as good as it looks. We work across residential and
               commercial interiors, furniture and spatial planning — pairing
               honest materials with considered proportion to create rooms with
@@ -59,7 +59,7 @@ export function StudioIntro() {
                 “Luxury is a room you never want to leave.”
               </p>
               <p className="mt-2 text-[11px] uppercase tracking-label text-muted">
-                — NOVA Studio
+                — Nova Decor Studio
               </p>
             </div>
           </figure>

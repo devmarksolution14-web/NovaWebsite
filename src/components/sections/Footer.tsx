@@ -74,7 +74,7 @@ export function Footer() {
         {/* Legal */}
         <div className="flex flex-col items-center justify-between gap-4 py-8 text-[12.5px] text-paper/45 sm:flex-row">
           <p>
-            © {year} {site.name} Studio. All rights reserved.
+            © {year} {site.name}. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link href="#" className="hover:text-paper/80">

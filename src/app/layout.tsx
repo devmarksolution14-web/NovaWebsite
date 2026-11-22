@@ -6,27 +6,27 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "NOVA — Interior Design & Furniture Studio",
-    template: "%s · NOVA",
+    default: "Nova Decor — Interior Design & Furniture Studio",
+    template: "%s · Nova Decor",
   },
   description:
-    "NOVA is a premium interior design and furniture studio crafting warm, architectural spaces that balance luxury with livability. Residential interiors, commercial spaces, furniture curation and spatial planning.",
+    "Nova Decor is a premium interior design and furniture studio crafting warm, architectural spaces that balance luxury with livability. Residential interiors, commercial spaces, furniture curation and spatial planning.",
   keywords: [
     "interior design studio",
     "luxury interiors",
     "furniture curation",
     "residential design",
     "spatial planning",
-    "NOVA",
+    "Nova Decor",
   ],
-  authors: [{ name: "NOVA Studio" }],
+  authors: [{ name: "Nova Decor Studio" }],
   openGraph: {
-    title: "NOVA — Interior Design & Furniture Studio",
+    title: "Nova Decor — Interior Design & Furniture Studio",
     description:
       "Warm, architectural spaces that balance luxury with livability.",
     type: "website",
     locale: "en_US",
-    siteName: "NOVA",
+    siteName: "Nova Decor",
   },
   robots: { index: true, follow: true },
 };

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 /**
- * NOVA brand logo. Renders the supplied logo image (public/images/logo.jpg)
+ * Nova Decor brand logo. Renders the supplied logo image (public/images/logo.jpg)
  * as a plain <img> for maximum reliability. `height` sets the rendered size
  * in px (the logo is square). `onDark` is accepted for call-site
  * compatibility; the logo carries its own background.
@@ -19,7 +19,7 @@ export function Wordmark({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src="/images/logo.jpg"
-      alt="NOVA"
+      alt="Nova Decor"
       width={height}
       height={height}
       className={cn("rounded-md", className)}

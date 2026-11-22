@@ -150,7 +150,7 @@ export function Hero() {
             transition={{ duration: 0.6, ease: EASE }}
             className="eyebrow mb-6 flex items-center gap-2 text-muted"
           >
-            <span aria-hidden>[</span> Welcome to NOVA <span aria-hidden>]</span>
+            <span aria-hidden>[</span> Welcome to Nova Decor <span aria-hidden>]</span>
           </motion.p>
           <h1 className="display-hero text-[clamp(3.25rem,11vw,10rem)] uppercase text-ink">
             <RevealLine>Spaces that</RevealLine>

@@ -1,11 +1,11 @@
 /**
- * Central content model for the NOVA homepage.
+ * Central content model for the Nova Decor homepage.
  * Editing copy, projects, services, etc. happens here — sections render from it.
  */
 
 export const site = {
-  name: "NOVA",
-  wordmark: "NOVA",
+  name: "Nova Decor",
+  wordmark: "Nova Decor",
   descriptor: "Interior Design & Furniture Studio",
   location: "Kathmandu — Nepal",
   tagline: "Spaces that tell a story",
@@ -91,7 +91,7 @@ export const projects = [
 export const testimonials = [
   {
     quote:
-      "NOVA understood the way we actually live before they drew a single line. The result is warm, quiet and unmistakably ours.",
+      "Nova Decor understood the way we actually live before they drew a single line. The result is warm, quiet and unmistakably ours.",
     name: "Aarati Shrestha",
     role: "Private Residence, Lazimpat",
   },
@@ -157,7 +157,7 @@ export const faqCategories = [
     category: "Working together",
     items: [
       {
-        q: "How do projects with NOVA typically begin?",
+        q: "How do projects with Nova Decor typically begin?",
         a: "Every project starts with a consultation where we discuss your space, how you use it and the feeling you want to create. From there we propose a scope, timeline and fee structure tailored to the work.",
       },
       {
@@ -193,7 +193,7 @@ export const journal = [
   {
     category: "Materials",
     readTime: "5 min read",
-    author: "NOVA Studio",
+    author: "Nova Decor Studio",
     title: "Why warm neutrals outlast every trend",
     excerpt:
       "The case for a restrained palette — and how texture, not colour, carries a room over time.",
@@ -203,7 +203,7 @@ export const journal = [
   {
     category: "Process",
     readTime: "7 min read",
-    author: "NOVA Studio",
+    author: "Nova Decor Studio",
     title: "Designing for the way you actually live",
     excerpt:
       "Livability is a discipline. A look at the questions we ask before we design a single room.",
@@ -213,7 +213,7 @@ export const journal = [
   {
     category: "Craft",
     readTime: "4 min read",
-    author: "NOVA Studio",
+    author: "Nova Decor Studio",
     title: "The quiet value of a single, right chair",
     excerpt:
       "On proportion, provenance and choosing furniture built to be kept for a generation.",

@@ -119,8 +119,8 @@ export function Navbar() {
               <img
                 src="/images/logo.jpg"
                 alt="Nova Decor"
-                width={168}
-                height={168}
+                height={74}
+                style={{ height: 74, width: "auto" }}
               />
               <p className="mt-5 text-[14px] text-paper/55">
                 An interior design &amp; furniture studio.

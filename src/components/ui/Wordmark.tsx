@@ -2,13 +2,13 @@ import { cn } from "@/lib/cn";
 
 /**
  * Nova Decor brand logo. Renders the supplied logo image (public/images/logo.jpg)
- * as a plain <img> for maximum reliability. `height` sets the rendered size
- * in px (the logo is square). `onDark` is accepted for call-site
- * compatibility; the logo carries its own background.
+ * as a plain <img> for maximum reliability. `height` sets the rendered height
+ * in px; width scales automatically to the logo's aspect ratio. `onDark` is
+ * accepted for call-site compatibility; the logo carries its own background.
  */
 export function Wordmark({
   className,
-  height = 40,
+  height = 28,
   onDark: _onDark,
 }: {
   className?: string;
@@ -20,10 +20,9 @@ export function Wordmark({
     <img
       src="/images/logo.jpg"
       alt="Nova Decor"
-      width={height}
       height={height}
       className={cn(className)}
-      style={{ height, width: height }}
+      style={{ height, width: "auto" }}
     />
   );
 }

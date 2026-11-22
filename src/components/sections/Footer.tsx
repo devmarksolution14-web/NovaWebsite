@@ -13,7 +13,7 @@ export function Footer() {
         {/* Top: brand + columns */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-b border-paper/12 pb-16 md:grid-cols-12">
           <div className="col-span-2 md:col-span-4">
-            <Wordmark onDark />
+            <Wordmark onDark height={34} />
             <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-paper/55">
               A Kathmandu interior design and furniture studio crafting warm,
               architectural spaces made to be lived in.

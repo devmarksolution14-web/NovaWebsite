@@ -22,6 +22,21 @@ npm run dev
 
 Then open <http://localhost:3000>.
 
+## Run it from VS Code
+
+1. Open this folder in VS Code (`File → Open Folder…`). When prompted,
+   install the recommended extensions (Tailwind CSS IntelliSense, Prettier,
+   ESLint).
+2. First time only — install dependencies: open the Command Palette
+   (`Ctrl/Cmd + Shift + P`) → **Tasks: Run Task** → **Install dependencies**
+   (or just run `npm install` in the terminal).
+3. Press **F5** (or Run → Start Debugging) and pick
+   **▶ Run NOVA (dev server + open browser)**. VS Code starts the dev server
+   and opens the site in your browser automatically.
+
+You can also start it from **Tasks: Run Task → Dev server**, or run the
+**Production build** task the same way.
+
 Build for production:
 
 ```bash

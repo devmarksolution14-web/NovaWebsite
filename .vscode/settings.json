@@ -1,0 +1,12 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "files.associations": { "*.css": "tailwindcss" },
+  "tailwindCSS.includeLanguages": { "typescriptreact": "javascript" },
+  "editor.quickSuggestions": { "strings": "on" },
+  "css.validate": false,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.next": true
+  }
+}

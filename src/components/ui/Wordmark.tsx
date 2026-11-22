@@ -22,7 +22,7 @@ export function Wordmark({
       alt="Nova Decor"
       width={height}
       height={height}
-      className={cn("rounded-md", className)}
+      className={cn(className)}
       style={{ height, width: height }}
     />
   );

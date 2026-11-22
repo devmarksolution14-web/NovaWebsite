@@ -121,7 +121,6 @@ export function Navbar() {
                 alt="Nova Decor"
                 width={168}
                 height={168}
-                className="rounded-xl"
               />
               <p className="mt-5 text-[14px] text-paper/55">
                 An interior design &amp; furniture studio.
@@ -162,15 +161,20 @@ export function Navbar() {
                 animate="show"
                 variants={{
                   hidden: {},
-                  show: { transition: { staggerChildren: 0.05, delayChildren: 0.12 } },
+                  show: { transition: { staggerChildren: 0.08, delayChildren: 0.2 } },
                 }}
               >
                 {menuLinks.map((l) => (
                   <motion.div
                     key={l.href}
                     variants={{
-                      hidden: { opacity: 0, y: 14 },
-                      show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
+                      hidden: { opacity: 0, y: 16, filter: "blur(6px)" },
+                      show: {
+                        opacity: 1,
+                        y: 0,
+                        filter: "blur(0px)",
+                        transition: { duration: 0.75, ease: EASE },
+                      },
                     }}
                   >
                     <Link

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { site, projects, journal } from "@/lib/content";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { cn } from "@/lib/cn";
@@ -85,9 +85,8 @@ export function Navbar() {
             className="group inline-flex items-center gap-3 rounded-full py-1 pl-4 pr-1 text-teal"
           >
             <span className="text-[13px] font-medium tracking-[0.02em]">Menu</span>
-            <span className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border border-teal/30 transition-colors duration-300 group-hover:bg-teal">
-              <span className="h-px w-4 bg-teal transition-colors duration-300 group-hover:bg-paper" />
-              <span className="h-px w-2.5 bg-teal transition-all duration-300 group-hover:w-4 group-hover:bg-paper" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-teal/30 text-teal transition-colors duration-300 group-hover:bg-teal group-hover:text-paper">
+              <Menu size={18} strokeWidth={1.75} />
             </span>
           </button>
         </nav>

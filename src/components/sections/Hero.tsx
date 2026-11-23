@@ -63,7 +63,7 @@ export function Hero() {
                   Lazimpat, KTM
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium">
-                  <span className="h-1 w-1 rounded-full bg-accent" />
+                  <span className="h-1 w-1 rounded-full bg-cyan" />
                   Residential
                 </span>
               </figcaption>

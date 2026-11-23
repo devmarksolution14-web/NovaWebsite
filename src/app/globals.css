@@ -6,13 +6,13 @@
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Manrope", "Inter", Arial, sans-serif;
 
-  --color-ink: #24231f;
+  --color-ink: #0f3b3d;
   --color-paper: #f5f3ee;
   --color-cream: #edeae1;
   --color-stone: #d8d3c9;
-  --color-muted: #77736b;
-  --color-accent: #a58b6a;
-  --color-dark: #191916;
+  --color-muted: #4f6b6a;
+  --color-accent: #11706f;
+  --color-dark: #0c2b2c;
 
   --gutter: 6vw;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);

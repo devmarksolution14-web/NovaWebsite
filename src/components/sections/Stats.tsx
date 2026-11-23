@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function Stats() {
   return (
-    <section className="bg-dark py-20 text-paper sm:py-24">
+    <section data-nav-theme="dark" className="bg-dark py-20 text-paper sm:py-24">
       <Container>
         <div className="grid grid-cols-2 gap-y-12 lg:grid-cols-4">
           {stats.map((s, i) => (
@@ -16,7 +16,7 @@ export function Stats() {
             >
               <p className="font-display text-[clamp(3rem,7vw,5.5rem)] leading-none text-paper">
                 <CountUp value={Number(s.value)} />
-                <span className="text-accent">{s.suffix}</span>
+                <span className="text-cyan">{s.suffix}</span>
               </p>
               <p className="mt-4 text-[12.5px] uppercase leading-snug tracking-label text-paper/55">
                 {s.label}

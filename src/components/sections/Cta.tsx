@@ -9,7 +9,7 @@ export function Cta() {
   return (
     <section id="contact" className="bg-paper pb-10">
       <Container className="relative">
-        <div className="relative overflow-hidden rounded-[22px]">
+        <div data-nav-theme="dark" className="relative overflow-hidden rounded-[22px]">
           <Image
             src="/images/bathroom.jpg"
             alt="Serene, sunlit interior with natural stone, timber and soft greenery"

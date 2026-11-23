@@ -9,7 +9,7 @@ import { fadeUp, stagger, viewportOnce } from "@/lib/motion";
 
 export function Services() {
   return (
-    <section id="services" className="bg-dark py-24 text-paper sm:py-32 lg:py-40">
+    <section id="services" data-nav-theme="dark" className="bg-dark py-24 text-paper sm:py-32 lg:py-40">
       <Container>
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-xl">

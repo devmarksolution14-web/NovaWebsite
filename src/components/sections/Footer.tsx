@@ -8,7 +8,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-dark pt-20 text-paper">
+    <footer data-nav-theme="dark" className="relative overflow-hidden bg-dark pt-20 text-paper">
       <Container>
         {/* Top: brand + columns */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-b border-paper/12 pb-16 md:grid-cols-12">

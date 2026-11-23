@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function Process() {
   return (
-    <section id="process" className="bg-dark py-24 text-paper sm:py-32 lg:py-40">
+    <section id="process" data-nav-theme="dark" className="bg-dark py-24 text-paper sm:py-32 lg:py-40">
       <Container>
         <div className="max-w-2xl">
           <Eyebrow bracket tone="accent">

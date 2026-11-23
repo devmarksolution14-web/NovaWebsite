@@ -5,7 +5,6 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { site, projects, journal } from "@/lib/content";
-import { Wordmark } from "@/components/ui/Wordmark";
 import { cn } from "@/lib/cn";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -22,14 +21,37 @@ const menuLinks: { label: string; href: string; count?: number }[] = [
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [onDark, setOnDark] = useState(false);
   const [open, setOpen] = useState(false);
   const [time, setTime] = useState("");
 
+  // Track scroll position + whether the nav currently sits over a dark section
+  // (marked with data-nav-theme="dark") so its contrast adapts in motion.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 40);
+      const probeY = 46; // vertical centre of the floating pill
+      const dark = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"]'),
+      ).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= probeY && r.bottom >= probeY;
+      });
+      setOnDark(dark);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   // Live local time for the menu panel
@@ -66,14 +88,41 @@ export function Navbar() {
         <nav
           aria-label="Primary"
           className={cn(
-            "pointer-events-auto mt-4 flex w-full max-w-container items-center justify-between gap-6 rounded-full border px-5 py-3 transition-all duration-500 ease-editorial sm:px-6",
-            scrolled
-              ? "border-stone/70 bg-paper/85 shadow-[0_8px_40px_-24px_rgba(36,35,31,0.5)] backdrop-blur-xl"
-              : "border-transparent bg-transparent",
+            // Transparent pill. Once scrolled, a backdrop blur keeps the logo and
+            // menu legible over content; a hairline rim shows the pill's edge.
+            "pointer-events-auto mt-4 flex w-full max-w-container items-center justify-between gap-6 rounded-full border bg-transparent px-5 py-3 transition-[border-color] duration-500 ease-editorial sm:px-6",
+            !scrolled
+              ? "border-transparent"
+              : onDark
+                ? "border-white/20 backdrop-blur-md"
+                : "border-ink/10 backdrop-blur-md",
           )}
         >
-          <Link href="#top" aria-label="Nova Decor — home" className="shrink-0">
-            <Wordmark />
+          <Link href="#top" aria-label="Nova Decor — home" className="relative shrink-0">
+            {/* Black logo over light sections, white logo over dark ones — crossfaded */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-dark.png"
+              alt="Nova Decor"
+              height={34}
+              style={{ height: 34, width: "auto" }}
+              className={cn(
+                "transition-opacity duration-500",
+                onDark ? "opacity-0" : "opacity-100",
+              )}
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-v3.png"
+              alt=""
+              aria-hidden
+              height={34}
+              style={{ height: 34, width: "auto" }}
+              className={cn(
+                "absolute left-0 top-0 transition-opacity duration-500",
+                onDark ? "opacity-100" : "opacity-0",
+              )}
+            />
           </Link>
 
           <button
@@ -82,10 +131,18 @@ export function Navbar() {
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="nav-panel"
-            className="group inline-flex items-center gap-3 rounded-full py-1 pl-4 pr-1 text-teal"
+            className={cn(
+              "group inline-flex items-center gap-3 rounded-full py-1 pl-4 pr-1 transition-colors duration-500",
+              onDark ? "text-white" : "text-ink",
+            )}
           >
             <span className="text-[13px] font-medium tracking-[0.02em]">Menu</span>
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-teal/30 text-teal transition-colors duration-300 group-hover:bg-teal group-hover:text-paper">
+            <span
+              className={cn(
+                "flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-500 group-hover:border-cyan group-hover:bg-cyan group-hover:text-teal-deep",
+                onDark ? "border-white/35 text-white" : "border-ink/25 text-ink",
+              )}
+            >
               <Menu size={18} strokeWidth={1.75} />
             </span>
           </button>
@@ -117,10 +174,10 @@ export function Navbar() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/logo.jpg"
+                src="/images/logo-v3.png"
                 alt="Nova Decor"
-                height={74}
-                style={{ height: 74, width: "auto" }}
+                height={64}
+                style={{ height: 64, width: "auto" }}
               />
               <p className="mt-5 text-[14px] text-paper/55">
                 An interior design &amp; furniture studio.

@@ -1,14 +1,27 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/siteUrl";
+import { products, productHref } from "@/lib/products";
 
+// Canonical pages only (search engines ignore #anchors and filter params).
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const sections = ["", "#studio", "#services", "#work", "#process", "#journal", "#contact"];
-
-  return sections.map((hash) => ({
-    url: `${SITE_URL}/${hash}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: hash === "" ? 1 : 0.7,
-  }));
+  return [
+    {
+      url: `${SITE_URL}/`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 1,
+    },
+    {
+      url: `${SITE_URL}/shop`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...products.map((p) => ({
+      url: `${SITE_URL}${productHref(p.slug)}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
 }

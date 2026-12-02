@@ -1,37 +1,31 @@
 import { Navbar } from "@/components/sections/Navbar";
-import { Hero } from "@/components/sections/Hero";
-import { TrustIntro } from "@/components/sections/TrustIntro";
-import { StudioIntro } from "@/components/sections/StudioIntro";
-import { Services } from "@/components/sections/Services";
-import { Philosophy } from "@/components/sections/Philosophy";
-import { SelectedWork } from "@/components/sections/SelectedWork";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { Stats } from "@/components/sections/Stats";
-import { ClientStories } from "@/components/sections/ClientStories";
-import { Process } from "@/components/sections/Process";
-import { Faq } from "@/components/sections/Faq";
-import { Journal } from "@/components/sections/Journal";
-import { Cta } from "@/components/sections/Cta";
 import { Footer } from "@/components/sections/Footer";
+import { HomeHero } from "@/components/home/HomeHero";
+import { Intro } from "@/components/home/Intro";
+import { Approach } from "@/components/home/Approach";
+import { Lifestyle } from "@/components/home/Lifestyle";
+import { FeaturedPiece } from "@/components/home/FeaturedPiece";
+import { FeaturedProducts } from "@/components/home/FeaturedProducts";
+import { GetInTouch } from "@/components/home/GetInTouch";
+import { Newsletter } from "@/components/home/Newsletter";
 
+/**
+ * Image-led homepage: photograph, breathe, photograph. Every image slot is
+ * driven from src/lib/media.ts.
+ */
 export default function HomePage() {
   return (
     <>
-      <Navbar />
+      <Navbar overlay />
       <main id="main">
-        <Hero />
-        <TrustIntro />
-        <StudioIntro />
-        <Services />
-        <Philosophy />
-        <SelectedWork />
-        <Testimonials />
-        <Stats />
-        <ClientStories />
-        <Process />
-        <Faq />
-        <Journal />
-        <Cta />
+        <HomeHero />
+        <Intro />
+        <Approach />
+        {/* <Lifestyle /> */}
+        <FeaturedPiece />
+        <FeaturedProducts />
+        <GetInTouch />
+        <Newsletter />
       </main>
       <Footer />
     </>

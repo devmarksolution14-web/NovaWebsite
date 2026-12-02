@@ -1,17 +1,16 @@
 /**
  * Canonical site URL, resolved in this order:
- *  1. NEXT_PUBLIC_SITE_URL   — set this to your custom domain in production
- *  2. VERCEL_PROJECT_PRODUCTION_URL — provided automatically by Vercel
- *  3. localhost fallback for local development
+ *  1. NEXT_PUBLIC_SITE_URL  (override, e.g. for preview environments)
+ *  2. localhost in development
+ *  3. the production domain, www.novadecorium.com
  */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return explicit.replace(/\/$/, "");
 
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return `https://${vercel}`;
+  if (process.env.NODE_ENV === "development") return "http://localhost:3000";
 
-  return "http://localhost:3000";
+  return "https://www.novadecorium.com";
 }
 
 export const SITE_URL = resolveSiteUrl();

@@ -8,20 +8,18 @@ export default function NotFound() {
     <main className="flex min-h-screen items-center bg-paper">
       <Container className="text-center">
         <Link href="/" className="inline-block">
-          <Wordmark />
+          <Wordmark height={40} />
         </Link>
-        <p className="eyebrow mt-12">Error 404</p>
-        <h1 className="mt-6 font-display text-[clamp(3rem,10vw,7rem)] leading-none text-ink">
+        <p className="eyebrow mt-12 text-teal-600">Error 404</p>
+        <h1 className="mt-5 text-[clamp(2.5rem,7vw,4.5rem)] leading-none">
           Page not found
         </h1>
-        <p className="mx-auto mt-6 max-w-md text-[15px] leading-relaxed text-muted">
-          The page you&apos;re looking for has moved or never existed. Let&apos;s
-          get you back to something beautiful.
+        <p className="mx-auto mt-6 max-w-md text-[16px] leading-relaxed text-muted">
+          The page you’re looking for has moved or no longer exists. Let’s get
+          you back home.
         </p>
         <div className="mt-10 flex justify-center">
-          <Button href="/" variant="solid">
-            Back to home
-          </Button>
+          <Button href="/">Back to home</Button>
         </div>
       </Container>
     </main>

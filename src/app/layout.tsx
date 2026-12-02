@@ -1,34 +1,94 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Montserrat, DM_Sans, DM_Mono } from "next/font/google";
 import { Providers } from "./providers";
+import { Preloader } from "@/components/ui/Preloader";
 import { SITE_URL } from "@/lib/siteUrl";
+import { site } from "@/lib/content";
 import "./globals.css";
+
+// Brand typefaces: Montserrat leads (headlines, labels), DM Sans explains (body).
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+// Small numbered navigation labels ("[01] COLLECTION"), same family as DM Sans.
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const title = "Nova Decor | Premium Furniture, Made to Move";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Nova Decor — Interior Design & Furniture Studio",
-    template: "%s · Nova Decor",
+    default: title,
+    template: "%s | Nova Decor",
   },
-  description:
-    "Nova Decor is a premium interior design and furniture studio crafting warm, architectural spaces that balance luxury with livability. Residential interiors, commercial spaces, furniture curation and spatial planning.",
+  description: site.description,
   keywords: [
-    "interior design studio",
-    "luxury interiors",
-    "furniture curation",
-    "residential design",
-    "spatial planning",
     "Nova Decor",
+    "furniture Nepal",
+    "flat-pack furniture",
+    "premium furniture Kathmandu",
+    "sofa Nepal",
+    "kitchen furniture Nepal",
+    "mirrors Nepal",
+    "interior design Kathmandu",
+    "furniture delivery Nepal",
   ],
-  authors: [{ name: "Nova Decor Studio" }],
+  authors: [{ name: site.name }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Nova Decor — Interior Design & Furniture Studio",
-    description:
-      "Warm, architectural spaces that balance luxury with livability.",
+    title,
+    description: site.oneLiner,
+    url: "/",
     type: "website",
     locale: "en_US",
-    siteName: "Nova Decor",
+    siteName: site.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.oneLiner,
   },
   robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#117577",
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FurnitureStore",
+  name: site.name,
+  legalName: site.legalName,
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/logo.jpg`,
+  image: `${SITE_URL}/images/logo.jpg`,
+  slogan: site.slogan,
+  description: site.description,
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kathmandu",
+    addressCountry: "NP",
+  },
+  areaServed: { "@type": "Country", name: "Nepal" },
+  sameAs: site.social.map((s) => s.href),
 };
 
 export default function RootLayout({
@@ -37,28 +97,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        <meta name="theme-color" content="#F5F3EE" />
-      </head>
+    <html lang="en" className={`${montserrat.variable} ${dmSans.variable} ${dmMono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2 focus:text-sm focus:text-paper"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-teal-900 focus:px-5 focus:py-2 focus:text-sm focus:text-white"
         >
           Skip to content
         </a>
-        <Providers>{children}</Providers>
+        <Providers>
+          <Preloader />
+          {children}
+        </Providers>
       </body>
     </html>
   );

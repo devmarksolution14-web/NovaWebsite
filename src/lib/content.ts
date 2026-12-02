@@ -1,223 +1,247 @@
 /**
- * Central content model for the Nova Decor homepage.
- * Editing copy, projects, services, etc. happens here — sections render from it.
+ * Central content for the Nova Decor website. Every section renders from here.
+ *
+ * Source: Nova Decor Brand Application Manual (Social Media Strategy &
+ * Guidelines v1.0). Rule from the manual: claims must be true and provable.
+ * Do NOT add warranty terms, delivery times, payment methods, a showroom
+ * address/date, "no tools needed", customer quotes or statistics until
+ * Nova Decor has confirmed them in writing.
  */
 
 export const site = {
   name: "Nova Decor",
-  wordmark: "Nova Decor",
-  descriptor: "Interior Design & Furniture Studio",
-  location: "Kathmandu — Nepal",
-  tagline: "Spaces that tell a story",
-  email: "studio@nova.design",
-  phone: "+977 1 455 0192",
-  address: "Dillibazar, Kathmandu 44600, Nepal",
+  legalName: "H.D Nepal Ventures Pvt. Ltd.",
+  domain: "www.novadecorium.com",
+  slogan: "Premium Furniture, Made to Move.",
+  signOff: "Designed for Better Living",
+  oneLiner:
+    "Nova Decor makes premium, factory-made furniture that arrives flat-packed and is easy to assemble.",
+  description:
+    "Nova Decor is a Nepali furniture brand creating premium, factory-made pieces for modern homes. Every product is flat-packed for safe delivery and designed for easy assembly, and delivered across Nepal from Kathmandu.",
+  location: "Kathmandu, Nepal",
+
+  /**
+   * Contact details.
+   * TODO(Nova Decor): confirm the shared brand inbox.
+   */
+  email: "hello@novadecorium.com",
+  whatsapp: "9779820150789", // Nova Decor WhatsApp Business: 982-0150789 with Nepal's 977 country code
+
+
   nav: [
-    { label: "Studio", href: "#studio" },
-    { label: "Services", href: "#services" },
-    { label: "Work", href: "#work" },
-    { label: "Process", href: "#process" },
-    { label: "Journal", href: "#journal" },
+    { label: "Collections", href: "/#categories" },
+    { label: "Our approach", href: "/#approach" },
+    { label: "Contact", href: "/#contact" },
   ],
+
+  /**
+   * Newsletter signup. Paste a form endpoint from your email tool (e.g. a
+   * Mailchimp, Brevo, Buttondown or Formspree form action URL that accepts an
+   * `email` field). While empty, signups open a prefilled email to `email` above.
+   */
+  newsletterAction: "",
+
+  /** Live / registered handles only. Add LinkedIn, YouTube and Facebook URLs once created. */
   social: [
-    { label: "Instagram", href: "#" },
-    { label: "Pinterest", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "Behance", href: "#" },
+    { label: "TikTok", handle: "@novadecornepal", href: "https://www.tiktok.com/@novadecornepal" },
+    { label: "Instagram", handle: "@novadecornepal", href: "https://www.instagram.com/novadecornepal" },
   ],
 };
 
-export const services = [
+export const whatsappLink = (message?: string) =>
+  site.whatsapp
+    ? `https://wa.me/${site.whatsapp}${message ? `?text=${encodeURIComponent(message)}` : ""}`
+    : "";
+
+/** WhatsApp link with a prefilled enquiry about one product. */
+export const waLink = (productName: string, pageUrl?: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+    `Hi Nova Decor, I'm interested in the "${productName}".${pageUrl ? ` (${pageUrl})` : ""} Could you share more details, price and delivery?`,
+  )}`;
+
+export const mailLink = (subject?: string) =>
+  `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+
+/** The four brand pillars ("How we win" + customer-facing lines). */
+export const promises = [
   {
-    no: "01",
-    title: "Residential Interiors",
-    description:
-      "Full-service design for homes that feel considered in every corner — from spatial layout to the last tactile detail.",
-    tags: ["Concept", "FF&E", "Styling"],
+    title: "Factory-finished",
+    body: "Made to consistent quality standards, piece after piece.",
   },
   {
-    no: "02",
-    title: "Commercial Spaces",
-    description:
-      "Hospitality, retail and workplace environments designed to shape how people feel, move and remember a brand.",
-    tags: ["Workplace", "Hospitality", "Retail"],
+    title: "Flat-packed",
+    body: "Packed flat to travel safely, up stairs and into lifts.",
   },
   {
-    no: "03",
-    title: "Furniture Curation",
-    description:
-      "Bespoke and sourced pieces selected for proportion, craft and longevity — furniture chosen to live with, not replace.",
-    tags: ["Bespoke", "Sourcing", "Craft"],
+    title: "Easy to assemble",
+    body: "Every box comes with a step-by-step assembly guide.",
   },
   {
-    no: "04",
-    title: "Spatial Planning",
+    title: "Delivered across Nepal",
+    body: "From Kathmandu to your door, wherever you live.",
+  },
+] as const;
+
+export type CollectionKey = "decor" | "kitchen" | "mirrors" | "sofa" | "interiors";
+
+/** The five verticals. Slogans are the approved "slogans by vertical". */
+export const collections: {
+  key: CollectionKey;
+  name: string;
+  slogan: string;
+  description: string;
+  cta: string;
+  shopCategory: "Nova Kitchen" | "Sofa" | "Mirror" | "Decors" | "Interiors";
+}[] = [
+  {
+    key: "sofa",
+    name: "Nova Sofa",
+    slogan: "Sit back. You’re home.",
     description:
-      "Architectural thinking applied to flow, light and function, so a space works as beautifully as it looks.",
-    tags: ["Layout", "Light", "Flow"],
+      "Sofas and seating made for comfort first. Clear sizes, soft finishes and furniture that arrives flat, ready to assemble.",
+    cta: "Shop sofas",
+    shopCategory: "Sofa",
+  },
+  {
+    key: "kitchen",
+    name: "Nova Kitchen",
+    slogan: "Smart kitchens, made to last.",
+    description:
+      "Kitchen furniture and storage designed around everyday routines, with a tidy, factory-finished look.",
+    cta: "Shop kitchens",
+    shopCategory: "Nova Kitchen",
+  },
+  {
+    key: "mirrors",
+    name: "Nova Mirrors",
+    slogan: "Reflect your style.",
+    description:
+      "Mirrors for every room, chosen to bring in light and make a space feel open and calm.",
+    cta: "Shop mirrors",
+    shopCategory: "Mirror",
+  },
+  {
+    key: "decor",
+    name: "Nova Decor",
+    slogan: "Details that make a house a home.",
+    description:
+      "Home decor and finishing pieces that bring warmth, character and comfort to every corner.",
+    cta: "Shop decor",
+    shopCategory: "Decors",
+  },
+  {
+    key: "interiors",
+    name: "Nova Interior Design",
+    slogan: "Your space, beautifully planned.",
+    description:
+      "Design support from first idea to finished room, with Nova furniture planned in from the start.",
+    cta: "Explore design services",
+    shopCategory: "Interiors",
   },
 ];
 
-export const projects = [
+/** "Made to move": how an order travels from the factory to the home. */
+export const steps = [
   {
-    title: "Petal Lounge Residence",
-    location: "Lazimpat, Kathmandu",
-    area: "240 m²",
-    year: "2026",
-    category: "Residential",
-    image: "/images/armchair.jpeg",
-    span: "wide",
+    title: "Choose your piece",
+    body: "Browse the collection and message us for sizes, finishes and prices. We’ll help you choose what fits your space.",
   },
   {
-    title: "Travertine Bath House",
-    location: "Budhanilkantha",
-    area: "180 m²",
-    year: "2025",
-    category: "Residential",
-    image: "/images/bathroom.jpg",
-    span: "tall",
+    title: "Finished and packed flat",
+    body: "Each piece is finished in our factory to a consistent standard, then packed flat in a box so it travels safely.",
   },
   {
-    title: "Bouclé Reading Room",
-    location: "Sanepa, Lalitpur",
-    area: "95 m²",
-    year: "2025",
-    category: "Furniture",
-    image: "/images/lounge-chair.jpeg",
-    span: "wide",
+    title: "Delivered across Nepal",
+    body: "We deliver from Kathmandu to your door, wherever you live. Flat boxes move easily up stairs and into lifts.",
   },
-];
+  {
+    title: "Assemble with ease",
+    body: "Follow the step-by-step guide in the box. If you need a hand, message us and we’ll guide you through it.",
+  },
+] as const;
 
-export const testimonials = [
+/** Audience segments with their lead messages. */
+export const audiences = [
   {
-    quote:
-      "Nova Decor understood the way we actually live before they drew a single line. The result is warm, quiet and unmistakably ours.",
-    name: "Aarati Shrestha",
-    role: "Private Residence, Lazimpat",
+    title: "First homes and apartments",
+    body: "Premium style that fits a flat and a budget, with space-saving pieces and fast, simple delivery.",
   },
   {
-    quote:
-      "They treated our café like an editorial story. Guests now stay longer, and the space does the marketing for us.",
-    name: "Bikash Rana",
-    role: "Founder, Field & Flora",
+    title: "Growing families",
+    body: "Factory-finished quality for everyday family life: durable, easy to assemble and easy to care for.",
   },
   {
-    quote:
-      "Every material was chosen with intent. Two years on, it still feels like the day we moved in — only better.",
-    name: "Pratima Gurung",
-    role: "Homeowner, Budhanilkantha",
+    title: "Renters and movers",
+    body: "Made to move. Flat-packed furniture that is easy to take apart and take with you to your next address.",
   },
-];
+  {
+    title: "Designers, architects and builders",
+    body: "A dependable factory partner for complete spaces, with a consistent finish for project and bulk supply.",
+  },
+] as const;
 
-export const stats = [
-  { value: "12", suffix: "yrs", label: "Of considered practice" },
-  { value: "140", suffix: "+", label: "Spaces completed" },
-  { value: "98", suffix: "%", label: "Client satisfaction" },
-  { value: "9", suffix: "", label: "Design awards" },
-];
+export const values = [
+  {
+    title: "Quality first",
+    body: "Premium materials and careful factory finishing.",
+    detail:
+      "Every Nova piece is factory-made to consistent quality standards, with careful finishing you can see and feel, piece after piece.",
+  },
+  {
+    title: "Simple by design",
+    body: "Flat-packed and easy to assemble.",
+    detail:
+      "Each piece arrives flat-packed with a step-by-step assembly guide, so it comes together easily at home. Good design should not be complicated.",
+  },
+  {
+    title: "Made to move",
+    body: "Adaptable furniture for changing lives.",
+    detail:
+      "Packed flat to travel safely up stairs, into lifts and on to your next address. Furniture that fits your life, and moves with it.",
+  },
+  {
+    title: "Honest service",
+    body: "Clear information and reliable delivery.",
+    detail:
+      "Clear information and reliable delivery across Nepal from Kathmandu. Message us anytime and we’ll help you choose the right piece.",
+  },
+] as const;
 
-export const clients = [
-  "Field & Flora",
-  "Himāl Hospitality",
-  "Studio Verre",
-  "The Baithak Co.",
-  "Araniko Homes",
-  "Lumbini Living",
-];
+export const foundation = {
+  mission:
+    "To make premium, well-designed furniture easy to buy, deliver and assemble for homes across Nepal.",
+  vision: "To become Nepal’s most trusted modern furniture brand.",
+  promise:
+    "Quality you can feel, design you will love, and furniture that fits your life.",
+};
 
-export const processSteps = [
+export const faqs = [
   {
-    no: "01",
-    phase: "Discovery & Consultation",
-    timeframe: "Weeks 1–2",
-    description:
-      "We listen first. Through conversation, site visits and reference-gathering, we map how you live and what the space needs to become.",
-    image: "/images/lounge-chair.jpeg",
+    q: "How do I order?",
+    a: "Message us with the piece you like, or the room you are furnishing. We’ll share sizes, finishes, prices and delivery details, then confirm your order with you.",
   },
   {
-    no: "02",
-    phase: "Design & Development",
-    timeframe: "Weeks 3–8",
-    description:
-      "Concepts become drawings, materials and furniture plans. You see the space in full before a single thing is built.",
-    image: "/images/armchair.jpeg",
+    q: "Do you deliver outside Kathmandu?",
+    a: "Yes. We deliver across Nepal from Kathmandu. Delivery time depends on where you live, so send us your city and we’ll give you an estimate before you order.",
   },
   {
-    no: "03",
-    phase: "Execution & Installation",
-    timeframe: "Weeks 9+",
-    description:
-      "We manage makers, trades and timelines, then style every detail — handing over a space that is ready to be lived in.",
-    image: "/images/bathroom.jpg",
-  },
-];
-
-export const faqCategories = [
-  {
-    category: "Working together",
-    items: [
-      {
-        q: "How do projects with Nova Decor typically begin?",
-        a: "Every project starts with a consultation where we discuss your space, how you use it and the feeling you want to create. From there we propose a scope, timeline and fee structure tailored to the work.",
-      },
-      {
-        q: "Do you take on projects outside Kathmandu?",
-        a: "Yes. While we're based in Kathmandu, we regularly work across Nepal and selectively on international residences. Travel and logistics are scoped into the proposal.",
-      },
-      {
-        q: "What is the typical investment for a full interior?",
-        a: "Each project is priced to its scope, but full residential interiors generally begin in the mid-range and scale with size, bespoke joinery and furniture selections. We're transparent about budget from the first meeting.",
-      },
-    ],
+    q: "Is the furniture difficult to assemble?",
+    a: "No. Every piece arrives flat-packed with a step-by-step assembly guide. If you get stuck at any point, message us and our team will guide you.",
   },
   {
-    category: "Design & delivery",
-    items: [
-      {
-        q: "How long does a full interior project take?",
-        a: "A complete residential project usually runs three to six months from concept to installation, depending on scale, custom fabrication and site conditions.",
-      },
-      {
-        q: "Can you work with our architect or contractor?",
-        a: "Absolutely. We collaborate closely with architects, contractors and specialist makers, and can either join an existing team or recommend trusted partners from our network.",
-      },
-      {
-        q: "Do you offer furniture sourcing on its own?",
-        a: "We do. Furniture curation and styling can be commissioned independently of a full interior, whether you're furnishing a new home or refreshing an existing space.",
-      },
-    ],
-  },
-];
-
-export const journal = [
-  {
-    category: "Materials",
-    readTime: "5 min read",
-    author: "Nova Decor Studio",
-    title: "Why warm neutrals outlast every trend",
-    excerpt:
-      "The case for a restrained palette — and how texture, not colour, carries a room over time.",
-    image: "/images/bathroom.jpg",
-    date: "Nov 2026",
+    q: "Why flat-packed?",
+    a: "Flat-packing protects each piece on the road and makes it easy to carry up stairs, into lifts and on to your next home. It’s what we mean by made to move.",
   },
   {
-    category: "Process",
-    readTime: "7 min read",
-    author: "Nova Decor Studio",
-    title: "Designing for the way you actually live",
-    excerpt:
-      "Livability is a discipline. A look at the questions we ask before we design a single room.",
-    image: "/images/lounge-chair.jpeg",
-    date: "Oct 2026",
+    q: "Can you help me plan a whole room?",
+    a: "Yes. Nova Interior Design helps you plan a space from the first idea to the finished room, with furniture from across the Nova range. Book a consultation to get started.",
   },
   {
-    category: "Craft",
-    readTime: "4 min read",
-    author: "Nova Decor Studio",
-    title: "The quiet value of a single, right chair",
-    excerpt:
-      "On proportion, provenance and choosing furniture built to be kept for a generation.",
-    image: "/images/armchair.jpeg",
-    date: "Sep 2026",
+    q: "Do you work with designers, builders and businesses?",
+    a: "Yes. We supply interior designers, architects, builders and businesses with a consistent factory finish for project and bulk orders. Get in touch with your requirements.",
   },
-];
+  {
+    q: "Do you have a showroom?",
+    a: "Our showroom in Kathmandu is coming soon. Until then, message us for the catalogue, photos and advice on choosing the right piece.",
+  },
+] as const;

@@ -1,46 +1,67 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-type Variant = "solid" | "outline" | "ghost" | "paper";
+/**
+ * The site's one call-to-action style: plain text with a thin underline
+ * (as in "Explore our collection"). `whatsapp` adds a small chat icon.
+ * `tone="light"` is for dark or photographic backgrounds.
+ */
+export const linkCta = (tone: "dark" | "light" = "dark") =>
+  cn(
+    "group inline-flex w-fit items-center gap-2 border-b pb-0.5 text-[13.5px] leading-snug transition-colors duration-300",
+    tone === "light"
+      ? "border-white text-white hover:border-white/60 hover:text-white/75"
+      : "border-ink text-ink hover:border-teal-600 hover:text-teal-600",
+  );
 
-const base =
-  "group inline-flex items-center justify-center gap-2.5 rounded-full text-[13px] font-semibold tracking-[0.02em] transition-all duration-300 ease-editorial focus-visible:outline-none";
-
-const variants: Record<Variant, string> = {
-  solid:
-    "bg-ink text-paper px-7 py-3.5 hover:bg-accent-deep",
-  paper:
-    "bg-paper text-ink px-7 py-3.5 hover:bg-white",
-  outline:
-    "border border-ink/25 text-ink px-7 py-3.5 hover:border-ink hover:bg-ink hover:text-paper",
-  ghost:
-    "text-ink px-0 py-1 hover:text-accent-deep",
-};
+export function WhatsAppIcon({ className }: { className?: string }) {
+  return <MessageCircle size={14} strokeWidth={1.9} aria-hidden className={cn("shrink-0", className)} />;
+}
 
 export function Button({
   href = "#",
   children,
-  variant = "solid",
+  tone = "dark",
+  whatsapp = false,
   className,
-  withArrow = true,
+  onClick,
+  ariaLabel,
 }: {
   href?: string;
   children: React.ReactNode;
-  variant?: Variant;
+  tone?: "dark" | "light";
+  whatsapp?: boolean;
   className?: string;
-  withArrow?: boolean;
+  onClick?: () => void;
+  ariaLabel?: string;
 }) {
-  return (
-    <Link href={href} className={cn(base, variants[variant], className)}>
+  const classes = cn(linkCta(tone), className);
+  const inner = (
+    <>
+      {whatsapp && <WhatsAppIcon />}
       {children}
-      {withArrow && (
-        <ArrowRight
-          size={16}
-          strokeWidth={1.75}
-          className="transition-transform duration-300 ease-editorial group-hover:translate-x-1"
-        />
-      )}
+    </>
+  );
+
+  if (/^(https?:|mailto:|tel:)/.test(href)) {
+    const external = href.startsWith("http");
+    return (
+      <a
+        href={href}
+        onClick={onClick}
+        aria-label={ariaLabel}
+        className={classes}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        {inner}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} onClick={onClick} aria-label={ariaLabel} className={classes}>
+      {inner}
     </Link>
   );
 }

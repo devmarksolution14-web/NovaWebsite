@@ -2,93 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Font variables (--font-display: Montserrat, --font-sans: DM Sans) are set on
+   <html> by next/font in layout.tsx. */
 :root {
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Manrope", "Inter", Arial, sans-serif;
+  --color-teal-600: #117577;
+  --color-teal-900: #0b3f40;
+  --color-line: #d3e3e2;
 
-  --color-ink: #0f3b3d;
-  --color-paper: #f5f3ee;
-  --color-cream: #edeae1;
-  --color-stone: #d8d3c9;
-  --color-muted: #4f6b6a;
-  --color-accent: #11706f;
-  --color-dark: #0c2b2c;
-
-  --gutter: 6vw;
+  --container-max: 1920px;
+  --gutter: clamp(20px, 3vw, 56px);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   * {
-    @apply border-stone;
+    @apply border-line;
   }
 
   html {
     scroll-behavior: smooth;
     /* keep anchored sections clear of the fixed navbar when jumping to them */
-    scroll-padding-top: 104px;
+    scroll-padding-top: 80px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-paper text-ink font-sans antialiased;
-    font-feature-settings: "ss01", "kern";
+    @apply bg-paper font-sans text-ink antialiased;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: var(--color-accent);
+    background: var(--color-teal-600);
     color: #fff;
   }
 
+  /* Headlines: Montserrat Bold, sentence case, slightly tight tracking */
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display font-normal;
-    letter-spacing: -0.01em;
+    @apply font-display font-bold text-teal-900;
+    letter-spacing: -0.02em;
   }
 
-  /* Focus visibility for accessibility */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-teal-600);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 }
 
 @layer components {
   .container-nova {
     width: 100%;
-    max-width: var(--container-max, 1440px);
+    max-width: var(--container-max, 1920px);
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
 
   @media (max-width: 1024px) {
     :root {
-      --gutter: 32px;
+      --gutter: 24px;
     }
   }
   @media (max-width: 640px) {
     :root {
-      --gutter: 20px;
+      --gutter: 16px;
     }
   }
 
+  /* Small caps label: Montserrat Bold, letter-spaced. Tiny labels only. */
   .eyebrow {
-    @apply font-sans text-[11px] font-semibold uppercase tracking-label text-muted;
+    @apply font-display text-[11px] font-bold uppercase tracking-label;
   }
 
   .display-hero {
     font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 0.94;
-    letter-spacing: -0.02em;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .section-title {
+    @apply font-display font-bold text-teal-900;
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
   }
 
   .link-underline {
@@ -109,12 +112,6 @@
   .link-underline:hover::after {
     transform: scaleX(1);
   }
-
-  .hairline {
-    height: 1px;
-    width: 100%;
-    background: var(--color-stone);
-  }
 }
 
 @layer utilities {
@@ -130,10 +127,6 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
-  }
-  /* Organic blob mask used for the hero feature image */
-  .blob-mask {
-    border-radius: 42% 58% 54% 46% / 52% 44% 56% 48%;
   }
 }
 

@@ -1,10 +1,9 @@
 import { cn } from "@/lib/cn";
 
 /**
- * Nova Decor brand logo as a plain <img>. `height` sets the rendered height in
- * px; width scales to the logo's aspect ratio.
- * - `onDark`: transparent white logo with cyan O (public/images/logo-v3.png)
- * - default:  boxed teal logo (public/images/logo.jpg)
+ * Nova Decor logo, from the supplied files only (never recoloured).
+ * - `onDark`: white logo with cyan O, for Teal 600 or darker (logo-v3.png)
+ * - default:  dark logo with cyan O, for white / Teal 50 (logo-dark.png)
  */
 export function Wordmark({
   className,
@@ -18,7 +17,7 @@ export function Wordmark({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={onDark ? "/images/logo-v3.png" : "/images/logo.jpg"}
+      src={onDark ? "/images/logo-v3.png" : "/images/logo-dark.png"}
       alt="Nova Decor"
       height={height}
       className={cn(className)}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat, DM_Sans, DM_Mono } from "next/font/google";
 import { Providers } from "./providers";
 import { Preloader } from "@/components/ui/Preloader";
+import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { SITE_URL } from "@/lib/siteUrl";
 import { site } from "@/lib/content";
 import "./globals.css";
@@ -111,6 +112,7 @@ export default function RootLayout({
         </a>
         <Providers>
           <Preloader />
+          <FloatingWhatsApp />
           {children}
         </Providers>
       </body>

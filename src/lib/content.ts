@@ -14,6 +14,12 @@ export const site = {
   domain: "www.novadecorium.com",
   slogan: "Premium Furniture, Made to Move.",
   signOff: "Designed for Better Living",
+
+  /** Thin dismissible banner above the navbar. Set `enabled: false` to hide it. */
+  announcement: {
+    enabled: true,
+    text: "Flat-packed furniture, delivered across Nepal.",
+  },
   oneLiner:
     "Nova Decor makes premium, factory-made furniture that arrives flat-packed and is easy to assemble.",
   description:
@@ -29,10 +35,39 @@ export const site = {
 
 
   nav: [
-    { label: "Collections", href: "/#categories" },
-    { label: "Our approach", href: "/#approach" },
-    { label: "Contact", href: "/#contact" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
   ],
+
+  /** The WhatsApp Business number above, written for display and phone calls. */
+  phone: "+977 982-0150789",
+  phoneHref: "tel:+9779820150789",
+
+  /**
+   * Opening hours. TODO(Nova Decor): confirm. While empty, the Contact page
+   * shows "To be confirmed" (the brand manual's proposed 9 am–7 pm is not confirmed).
+   */
+  hours: "",
+
+  /**
+   * Showroom. TODO(Nova Decor): fill in once the showroom is confirmed.
+   * - address: full street address
+   * - mapEmbedUrl: Google Maps "Share > Embed a map" src URL (shows a live map)
+   * - directionsUrl: Google Maps link for the "Get directions" CTA
+   * While empty, the Contact page shows "Showroom coming soon" and a map placeholder.
+   */
+  showroom: {
+    address: "",
+    mapEmbedUrl: "",
+    directionsUrl: "",
+  },
+
+  /**
+   * Contact form endpoint. TODO: paste a form service URL that accepts
+   * name, email, phone, subject and message (e.g. a Formspree or Basin form
+   * action). While empty, the form hands the message to WhatsApp instead.
+   */
+  contactFormAction: "",
 
   /**
    * Newsletter signup. Paste a form endpoint from your email tool (e.g. a

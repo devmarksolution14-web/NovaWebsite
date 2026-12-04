@@ -22,7 +22,7 @@
   html {
     scroll-behavior: smooth;
     /* keep anchored sections clear of the fixed navbar when jumping to them */
-    scroll-padding-top: 80px;
+    scroll-padding-top: 108px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }

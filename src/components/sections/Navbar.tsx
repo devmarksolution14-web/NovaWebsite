@@ -4,17 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, MessageCircle, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { site, whatsappLink } from "@/lib/content";
-import { categories, categoryIcon, getProduct, productHref, searchProducts, shopHref } from "@/lib/products";
+import { categories, getProduct, productHref, searchProducts, shopHref } from "@/lib/products";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { CollectionIcon } from "@/components/ui/CollectionIcon";
 import { ProductTile } from "@/components/ui/ProductCard";
 import { useLockBody } from "@/lib/useLockBody";
 import { cn } from "@/lib/cn";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const DISMISS_KEY = "nova-banner-dismissed";
 
 type MenuGroup = { label: string; href: string; items: { label: string; href: string }[] };
 
@@ -35,7 +35,7 @@ const menuGroups: MenuGroup[] = [
 
 /** Small uppercase mono navigation label. */
 function NavLabel({ children }: { children: React.ReactNode }) {
-  return <span className="font-mono text-[12.5px] uppercase tracking-[0.06em]">{children}</span>;
+  return <span className="inline-flex h-5 items-center font-mono text-[12.5px] uppercase leading-none tracking-[0.06em]">{children}</span>;
 }
 
 /**
@@ -52,6 +52,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [showBar, setShowBar] = useState(site.announcement.enabled);
   const shopRef = useRef<HTMLDivElement>(null);
   const shopTimer = useRef<ReturnType<typeof setTimeout>>();
   const pinned = useRef(false);
@@ -59,6 +60,15 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
   const wa = whatsappLink("Hi Nova Decor, I'd like to know more about your furniture.");
 
   useLockBody(drawerOpen || searchOpen);
+
+  useEffect(() => {
+    if (sessionStorage.getItem(DISMISS_KEY)) setShowBar(false);
+  }, []);
+
+  const dismissBar = () => {
+    setShowBar(false);
+    sessionStorage.setItem(DISMISS_KEY, "1");
+  };
   pinned.current = shopOpen || searchOpen || drawerOpen;
 
   useEffect(() => {
@@ -165,6 +175,19 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
         )}
         onFocusCapture={() => setHidden(false)}
       >
+        {showBar && (
+          <div className="relative flex h-8 items-center justify-center bg-teal-50 px-10 text-center text-[12px] text-teal-900">
+            <p className="truncate">{site.announcement.text}</p>
+            <button
+              type="button"
+              onClick={dismissBar}
+              aria-label="Dismiss announcement"
+              className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center transition-opacity hover:opacity-60 sm:right-4"
+            >
+              <X size={14} strokeWidth={1.6} aria-hidden />
+            </button>
+          </div>
+        )}
         <div
           ref={shopRef}
           onMouseLeave={closeShopHover}
@@ -193,7 +216,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
               >
                 <NavLabel>Collection</NavLabel>
               </button>
-              <Link href="/#approach" onClick={closeAll} className={cn("w-fit", linkCls)}>
+              <Link href="/about" onClick={closeAll} className={cn("w-fit", linkCls)}>
                 <NavLabel>About</NavLabel>
               </Link>
             </nav>
@@ -208,24 +231,18 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
           {/* Right */}
           <div className="flex items-center justify-end">
             <div className="hidden w-full items-center justify-between pl-[38%] lg:flex">
-              {wa ? (
-                <a href={wa} target="_blank" rel="noopener noreferrer" className={cn("w-fit", linkCls)}>
-                  <NavLabel>Message us</NavLabel>
-                </a>
-              ) : (
-                <Link href="/#contact" className={cn("w-fit", linkCls)}>
-                  <NavLabel>Contact</NavLabel>
-                </Link>
-              )}
+              <Link href="/contact" onClick={closeAll} className={cn("w-fit", linkCls)}>
+                <NavLabel>Contact</NavLabel>
+              </Link>
               <button
                 type="button"
                 onClick={openSearch}
                 aria-label="Search furniture"
                 aria-expanded={searchOpen}
                 aria-controls="search-overlay"
-                className={linkCls}
+                className={cn("flex", linkCls)}
               >
-                <span className="inline-flex items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.06em]">
+                <span className="inline-flex h-5 items-center gap-3 font-mono text-[12.5px] uppercase leading-none tracking-[0.06em]">
                   <Search size={17} strokeWidth={1.8} aria-hidden />
                   <span>Search</span>
                 </span>
@@ -314,7 +331,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: EASE }}
-              className="absolute inset-x-0 top-full max-h-[calc(100dvh-60px)] overflow-y-auto border-b border-stone bg-paper text-teal-900"
+              className="absolute inset-x-0 top-full max-h-[calc(100dvh-92px)] overflow-y-auto border-b border-stone bg-paper text-teal-900"
             >
               <div className="container-nova pb-16 pt-10 sm:pt-14">
                 <form role="search" onSubmit={submitSearch} className="mx-auto max-w-[720px]">
@@ -395,93 +412,80 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
       {searchOpen && <div aria-hidden className="fixed inset-0 z-40" onClick={closeAll} />}
 
       {/* Pages without a full-bleed hero keep content clear of the fixed header */}
-      {!overlay && <div aria-hidden className="h-[60px]" />}
+      {!overlay && <div aria-hidden className={showBar ? "h-[92px]" : "h-[60px]"} />}
 
-      {/* Mobile drawer */}
+      {/* Mobile menu: full screen, plain links in the navbar's type */}
       <AnimatePresence>
         {drawerOpen && (
-          <div className="fixed inset-0 z-[60] lg:hidden">
-            <motion.div
-              aria-hidden
-              className="absolute inset-0 bg-teal-900/50 backdrop-blur-sm"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              onClick={() => setDrawerOpen(false)}
-            />
-            <motion.aside
-              id="nav-drawer"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Site menu"
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ duration: 0.45, ease: EASE }}
-              className="absolute left-0 top-0 flex h-[100dvh] w-full flex-col overflow-y-auto bg-paper sm:w-[420px]"
-            >
-              <div className="flex items-center justify-between border-b border-stone px-6 py-5">
-                <Wordmark height={32} />
+          <motion.div
+            id="nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-paper text-teal-900 lg:hidden"
+          >
+            <div className="container-nova flex h-[60px] shrink-0 items-center justify-between">
+              <div className="-ml-2 flex items-center">
                 <button
                   type="button"
-                  onClick={() => setDrawerOpen(false)}
-                  aria-label="Close menu"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-stone text-teal-900"
+                  onClick={openSearch}
+                  aria-label="Search furniture"
+                  className="flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-60"
                 >
-                  <X size={18} aria-hidden />
+                  <Search size={20} strokeWidth={1.6} aria-hidden />
                 </button>
-              </div>
-
-              <div className="flex flex-1 flex-col px-6 pb-8 pt-6">
-                <nav aria-label="Menu">
-                  <ul className="flex flex-col text-teal-900">
-                    {[
-                      { label: "Collection", href: "/shop" },
-                      { label: "About", href: "/#approach" },
-                      { label: "Contact", href: "/#contact" },
-                    ].map((l) => (
-                      <li key={l.href}>
-                        <Link href={l.href} onClick={closeAll} className="block border-b border-stone py-4">
-                          <span className="font-display text-[22px] font-bold">{l.label}</span>
-                        </Link>
-                      </li>
-                    ))}
-                    <li>
-                      <button type="button" onClick={openSearch} className="block w-full border-b border-stone py-4 text-left">
-                        <span className="font-display text-[22px] font-bold">Search</span>
-                      </button>
-                    </li>
-                  </ul>
-                </nav>
-
-                <p className="mt-9 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">Shop by category</p>
-                <ul className="mt-4 grid grid-cols-2 gap-3">
-                  {categories.map((c) => (
-                    <li key={c}>
-                      <Link
-                        href={shopHref(c)}
-                        onClick={closeAll}
-                        className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3 text-[14px] font-semibold text-teal-900"
-                      >
-                        <CollectionIcon name={categoryIcon[c]} size={32} className="shrink-0 text-teal-600" />
-                        {c}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-
                 {wa && (
-                  <div className="mt-auto pt-10">
-                    <Button href={wa} whatsapp>
-                      Message us on WhatsApp
-                    </Button>
-                  </div>
+                  <a
+                    href={wa}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Message us on WhatsApp"
+                    className="flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-60"
+                  >
+                    <MessageCircle size={20} strokeWidth={1.6} aria-hidden />
+                  </a>
                 )}
-                <p className="mt-6 text-[12px] text-muted">{site.slogan}</p>
               </div>
-            </motion.aside>
-          </div>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close menu"
+                className="-mr-2 flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-60"
+              >
+                <X size={22} strokeWidth={1.4} aria-hidden />
+              </button>
+            </div>
+
+            <nav aria-label="Menu" className="container-nova flex flex-1 flex-col justify-center pb-24">
+              <motion.ul
+                initial="hidden"
+                animate="show"
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.1 } } }}
+                className="space-y-5 font-mono text-[13px] uppercase tracking-[0.06em]"
+              >
+                {[
+                  { label: "Shop all", href: "/shop" },
+                  ...categories.map((c) => ({ label: c, href: shopHref(c) })),
+                  { label: "About", href: "/about" },
+                  { label: "Contact", href: "/contact" },
+                ].map((l, i) => (
+                  <motion.li
+                    key={l.href}
+                    variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0 } }}
+                    className={i === categories.length + 1 ? "pt-6" : undefined}
+                  >
+                    <Link href={l.href} onClick={closeAll} className="transition-opacity hover:opacity-60">
+                      {l.label}
+                    </Link>
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </nav>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

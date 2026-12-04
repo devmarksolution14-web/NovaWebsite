@@ -2,6 +2,8 @@
  * Every homepage image slot, in one place.
  *
  * To swap a photo: drop the file into /public/images and change `src`.
+ * Category and approach images point straight at /public/images/Categories and
+ * /public/images/Approach, so replacing a file there (same name) updates the site.
  * An empty `src` renders a Teal 50 placeholder describing the intended shot.
  * `ratio` is a CSS aspect-ratio ("16 / 9"); `file` is the suggested filename.
  */
@@ -30,85 +32,85 @@ export const images = {
 
   /* Intro (below hero): default photo + per-category hover previews */
   intro: {
-    src: `${N}/sofa-curved-beige-room.jpg`,
-    alt: "Curved sofa and cloud-shaped coffee table in a calm, beige room",
+    src: "/images/Categories/DefaultImage.png",
+    alt: "A bright living room with a bouclé loveseat, glass coffee table and a tall plant",
     ratio: "6 / 5",
     note: "Calm room, one hero piece, soft light",
-    file: "nova/sofa-curved-beige-room.jpg",
+    file: "Categories/DefaultImage.png",
     section: "Intro",
   },
   catKitchen: {
-    src: `${N}/kitchen-sage-u-shape.jpg`,
-    alt: "Sage and white kitchen with warm under-cabinet lighting",
+    src: "/images/Categories/Nova%20Kitchen.png",
+    alt: "Walnut kitchen with a white island, bar stools and black pendant lights",
     ratio: "6 / 5",
     note: "Modern kitchen, warm light",
-    file: "nova/kitchen-sage-u-shape.jpg",
+    file: "Categories/Nova Kitchen.png",
     section: "Intro (hover: Nova Kitchen)",
   },
   catSofa: {
-    src: `${N}/sofa-curved-boucle.jpg`,
-    alt: "Curved bouclé sofa with soft cushions",
+    src: "/images/Categories/Nova%20Sofa.png",
+    alt: "Low oak-framed sofa with soft cushions, a woven pouf and brass side tables",
     ratio: "6 / 5",
     note: "Sofa in a calm living room",
-    file: "nova/sofa-curved-boucle.jpg",
+    file: "Categories/Nova Sofa.png",
     section: "Intro (hover: Sofa)",
   },
   catMirror: {
-    src: `${N}/mirror-organic-sideboard.jpg`,
-    alt: "Organic gold-framed mirror above a walnut sideboard",
+    src: "/images/Categories/Nova%20Mirror.png",
+    alt: "Oval wooden mirror above a light oak desk with a vintage chair",
     ratio: "6 / 5",
     note: "Mirror in a light-filled room",
-    file: "nova/mirror-organic-sideboard.jpg",
+    file: "Categories/Nova Mirror.png",
     section: "Intro (hover: Mirror)",
   },
   catDecors: {
-    src: `${N}/console-wave-mirror.jpg`,
-    alt: "Sculpted wooden console with a vase and dried stems in warm light",
+    src: "/images/Categories/Nova%20Decors.png",
+    alt: "Ceramics on curved shelves in a softly lit lounge with modular seating",
     ratio: "6 / 5",
     note: "Decor vignette",
-    file: "nova/console-wave-mirror.jpg",
+    file: "Categories/Nova Decors.png",
     section: "Intro (hover: Decors)",
   },
   catInteriors: {
-    src: `${N}/living-room-sectional.jpg`,
-    alt: "A calm, finished living room with a cream sectional and walnut table",
+    src: "/images/Categories/Nova%20Interior.png",
+    alt: "A calm living room with a grey three-seater sofa, tall windows and shelving",
     ratio: "6 / 5",
     note: "Finished room, wide and styled",
-    file: "nova/living-room-sectional.jpg",
+    file: "Categories/Nova Interior.png",
     section: "Intro (hover: Interiors)",
   },
 
   /* Our approach: one photo per pillar */
   approachQuality: {
-    src: `${N}/console-wave-mirror.jpg`,
-    alt: "Sculpted wooden console with a smooth, careful finish",
+    src: "/images/Approach/Approach1.png",
+    alt: "Living room with a grey sofa, oak coffee table and an amber armchair",
     ratio: "1 / 1",
     note: "Close-up of finish and joints",
-    file: "nova/console-wave-mirror.jpg",
+    file: "Approach/Approach1.png",
     section: "Our approach: Quality first",
   },
   approachSimple: {
-    src: `${N}/living-set-styled.jpg`,
-    alt: "A simple living set: sofa, coffee table, side table and lamp",
+    src: "/images/Approach/Approach2.png",
+    alt: "Sunlit space with an oak table, bench and upholstered armchairs",
     ratio: "3 / 2",
     note: "Simple, well-planned set of pieces",
-    file: "nova/living-set-styled.jpg",
+    file: "Approach/Approach2.png",
     section: "Our approach: Simple by design",
   },
   approachMove: {
-    src: `${N}/living-room-sectional.jpg`,
-    alt: "Cream sectional sofa in a bright living room",
+    src: "/images/Approach/Approach3.png",
+    alt: "Bouclé armchair with soft cushions beside a mirrored side table",
     ratio: "1 / 1",
     note: "Furniture in a new home",
-    file: "nova/living-room-sectional.jpg",
+    file: "Approach/Approach3.png",
     section: "Our approach: Made to move",
   },
   approachHonest: {
-    src: `${N}/kitchen-sage-l-shape.jpg`,
-    alt: "Sage green kitchen with open shelves and warm lighting",
+    src: "/images/Approach/Approach4.png",
+    alt: "Grey rocking chair and oak side table in a bright white room",
     ratio: "1 / 1",
     note: "A finished Nova space",
-    file: "nova/kitchen-sage-l-shape.jpg",
+    file: "Approach/Approach4.png",
     section: "Our approach: Honest service",
   },
 
@@ -150,12 +152,88 @@ export const images = {
 
   /* Get in touch */
   contact: {
-    src: `${N}/living-room-sectional.jpg`,
-    alt: "A planned living room with a cream sectional, walnut table and soft rug",
-    ratio: "4 / 3",
+    src: `${N}/get-in-touch.png`,
+    alt: "Bouclé armchair beside a woven basket of dried eucalyptus",
+    ratio: "5 / 4",
     note: "Planning a space: a finished, calm room",
-    file: "nova/living-room-sectional.jpg",
+    file: "nova/get-in-touch.png",
     section: "Get in touch",
+  },
+
+  /* About page */
+  aboutHero: {
+    src: "/images/Categories/Nova%20Sofa.png",
+    alt: "Low oak-framed sofa with soft cushions, a woven pouf and brass side tables",
+    ratio: "1 / 1",
+    note: "Hero piece in a calm, bright room",
+    file: "Categories/Nova Sofa.png",
+    section: "About: hero (large)",
+  },
+  aboutHeroSmall: {
+    src: `${N}/sideboard-fluted.jpg`,
+    alt: "Fluted wooden sideboard with ceramics in warm afternoon light",
+    ratio: "1 / 1",
+    note: "Detail or storage piece in warm light",
+    file: "nova/sideboard-fluted.jpg",
+    section: "About: hero (small)",
+  },
+  aboutWho: {
+    src: `${N}/living-room-sectional.jpg`,
+    alt: "A calm living room with a cream sectional, walnut table and soft rug",
+    ratio: "4 / 5",
+    note: "A complete, finished room",
+    file: "nova/living-room-sectional.jpg",
+    section: "About: who we are",
+  },
+  lifeLiving: {
+    src: `${N}/sofa-curved-boucle.jpg`,
+    alt: "Curved bouclé sofa with soft cushions beside tall linen curtains",
+    ratio: "4 / 5",
+    note: "Living room",
+    file: "nova/sofa-curved-boucle.jpg",
+    section: "About: lifestyle (living)",
+  },
+  lifeKitchen: {
+    src: "/images/Categories/Nova%20Kitchen.png",
+    alt: "Walnut kitchen with a white island, bar stools and black pendant lights",
+    ratio: "4 / 5",
+    note: "Kitchen",
+    file: "Categories/Nova Kitchen.png",
+    section: "About: lifestyle (kitchen)",
+  },
+  lifeStyling: {
+    src: `${N}/console-wave-mirror.jpg`,
+    alt: "Sculpted wooden console and organic mirror in warm evening light",
+    ratio: "1 / 1",
+    note: "Interior styling",
+    file: "nova/console-wave-mirror.jpg",
+    section: "About: lifestyle (styling)",
+  },
+  lifeDining: {
+    src: `${N}/hero-dining.png`,
+    alt: "Oak dining table and curved wooden chairs in warm afternoon light",
+    ratio: "16 / 10",
+    note: "Dining space",
+    file: "nova/hero-dining.png",
+    section: "About: lifestyle (dining)",
+  },
+
+  /* Contact page */
+  contactHero: {
+    src: "/images/lounge-chair.jpeg",
+    alt: "Lounge chair and side table in a bright room with garden views",
+    ratio: "21 / 9",
+    note: "Wide, calm room",
+    file: "lounge-chair.jpeg",
+    section: "Contact: hero",
+  },
+  contactCta: {
+    src: "/images/Categories/Nova%20Decors.png",
+    alt: "Ceramics on curved, softly lit shelves in a warm lounge",
+    ratio: "4 / 5",
+    note: "Warm styled interior",
+    file: "Categories/Nova Decors.png",
+    section: "Contact: final CTA",
   },
 } satisfies Record<string, MediaSlot>;
 

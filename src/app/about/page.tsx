@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 };
 
 const principles: { title: string; body: string; art: LineArtName }[] = [
-  { title: "Thoughtful design", body: "Furniture that brings aesthetics and functionality together.", art: "ArchMirror" },
-  { title: "Quality & craftsmanship", body: "A focus on quality, detail and lasting value.", art: "Dresser" },
-  { title: "Everyday comfort", body: "Creating spaces that feel welcoming, comfortable and personal.", art: "SingleSofa" },
+  { title: "Thoughtful design", body: "Furniture that brings aesthetics and functionality together.", art: "Design" },
+  { title: "Quality & craftsmanship", body: "A focus on quality, detail and lasting value.", art: "Craft" },
+  { title: "Everyday comfort", body: "Creating spaces that feel welcoming, comfortable and personal.", art: "Comfort" },
 ];
 
 /** Verified brand facts (brand manual). */

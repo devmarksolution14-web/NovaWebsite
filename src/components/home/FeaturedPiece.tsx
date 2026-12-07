@@ -12,6 +12,15 @@ import { cn } from "@/lib/cn";
 /** Three featured pieces, each with a real photo and not repeated in "Selected pieces". */
 const FEATURED = ["entryway-mirror-shelf", "console-table", "l-shaped-sectional"];
 
+/**
+ * TRIAL: dark brand-teal background (Teal 900, as the navbar). Set to `false`
+ * to go back to the light page background; every colour below follows this flag.
+ */
+const DARK = true;
+const t = DARK
+  ? { section: "bg-teal-900", kicker: "text-teal-200", title: "text-white", muted: "text-white/70", tone: "light" as const }
+  : { section: "", kicker: "", title: "", muted: "text-muted", tone: "dark" as const };
+
 /** One featured piece in the original split layout: large image, small text panel. */
 function Slide({ product, className }: { product: Product; className?: string }) {
   return (
@@ -30,11 +39,11 @@ function Slide({ product, className }: { product: Product; className?: string })
         </div>
       </Link>
       <div className="lg:col-span-4 lg:col-start-8">
-        <Kicker>Featured · {product.category}</Kicker>
-        <h2 className="mt-3 text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight tracking-[-0.02em]">{product.name}</h2>
-        <p className="mt-4 max-w-[38ch] text-[15px] leading-relaxed text-muted">{product.description}</p>
+        <Kicker className={t.kicker}>Featured · {product.category}</Kicker>
+        <h2 className={cn("mt-3 text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight tracking-[-0.02em]", t.title)}>{product.name}</h2>
+        <p className={cn("mt-4 max-w-[38ch] text-[15px] leading-relaxed", t.muted)}>{product.description}</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <Button href={productHref(product.slug)}>View details</Button>
+          <Button href={productHref(product.slug)} tone={t.tone}>View details</Button>
         </div>
       </div>
     </article>
@@ -55,7 +64,7 @@ function PinnedTrack({ items }: { items: Product[] }) {
       id="featured"
       aria-label="Featured pieces"
       style={{ height: `${n * 100}vh` }}
-      className="relative"
+      className={cn("relative", t.section)}
     >
       <div className="sticky top-0 flex h-[100svh] min-h-[600px] items-center overflow-hidden pt-[60px]">
         <motion.ul style={{ x, width: `${n * 100}vw` }} className="flex">
@@ -75,7 +84,7 @@ function PinnedTrack({ items }: { items: Product[] }) {
 /** Small screens / reduced motion: a swipeable row that snaps to each piece. */
 function SwipeRow({ items }: { items: Product[] }) {
   return (
-    <section id="featured" aria-label="Featured pieces" className="py-20 sm:py-24">
+    <section id="featured" aria-label="Featured pieces" className={cn("py-20 sm:py-24", t.section)}>
       <ul className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
         {items.map((p) => (
           <li key={p.slug} className="w-[85vw] shrink-0 snap-center sm:w-[70vw]">

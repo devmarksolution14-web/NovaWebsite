@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/Button";
 import { whatsappLink } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
@@ -31,7 +31,7 @@ export function FloatingWhatsApp() {
         Message us on WhatsApp
       </span>
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-teal-600 text-white shadow-[0_14px_34px_-12px_rgba(11,63,64,0.6)] transition-colors duration-300 group-hover:bg-teal-900">
-        <MessageCircle size={24} strokeWidth={1.7} aria-hidden />
+        <WhatsAppIcon size={24} />
       </span>
     </a>
   );

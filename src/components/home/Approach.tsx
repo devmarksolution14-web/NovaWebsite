@@ -28,7 +28,7 @@ export function Approach() {
       <Container>
         <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">Our approach</p>
+            <p className="label-dot font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">Our approach</p>
             <h2
               id="approach-heading"
               className="mt-6 font-display text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.02em] text-ink"
@@ -44,7 +44,11 @@ export function Approach() {
           </Button>
         </Reveal>
 
-        <ol className="mt-14 lg:mt-20">
+        {/* Below lg: compact cards in a swipe row. lg and up: the sticky stack. */}
+        <ol
+          aria-label="Our approach"
+          className="no-scrollbar -mx-[var(--gutter)] mt-12 flex snap-x snap-mandatory gap-7 overflow-x-auto px-[var(--gutter)] pb-2 [scroll-padding-inline:var(--gutter)] sm:gap-9 lg:mx-0 lg:mt-20 lg:block lg:snap-none lg:overflow-visible lg:px-0 lg:pb-0"
+        >
           {values.map((v, i) => (
             <li
               key={v.title}
@@ -54,27 +58,36 @@ export function Approach() {
                 // stack scrolls away every row keeps its strip instead of being swallowed by the last.
                 ["--gap" as string]: `${(values.length - 1 - i) * STEP}px`,
               }}
-              className={`${BG} border-t border-ink/10 lg:sticky lg:top-[var(--top)] lg:mb-[var(--gap)]`}
+              className={`${BG} w-[78%] shrink-0 snap-start border-t border-ink/10 sm:w-[44%] lg:sticky lg:top-[var(--top)] lg:mb-[var(--gap)] lg:w-auto`}
             >
-              <article className="grid grid-cols-1 gap-6 py-8 sm:grid-cols-12 sm:gap-x-6">
+              <article className="grid grid-cols-1 gap-4 pt-5 lg:grid-cols-12 lg:gap-6 lg:py-8">
                 {/* Square crop so every row is the same height and the stack moves as one */}
-                <div className="relative aspect-square overflow-hidden rounded-[14px] sm:col-span-5 lg:col-span-3">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] lg:col-span-3 lg:aspect-square">
                   <Media slot={slots[i]} cover sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 22vw" />
                 </div>
 
-                <div className="sm:col-span-7 lg:col-span-9 lg:grid lg:grid-cols-9 lg:gap-x-6">
+                <div className="lg:col-span-9 lg:grid lg:grid-cols-9 lg:gap-x-6">
                   <p className="font-mono text-[12.5px] tracking-[0.06em] text-ink lg:col-span-1">
                     {String(i + 1).padStart(2, "0")}
                   </p>
 
-                  <div className="mt-3 lg:col-span-4 lg:mt-0">
+                  <div className="mt-2 lg:col-span-4 lg:mt-0">
                     <h3 className="font-display text-[clamp(1.1rem,1.4vw,1.35rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
                       {v.title}
                     </h3>
-                    <p className="mt-4 max-w-[40ch] text-[15.5px] leading-[1.7] text-muted">{v.detail}</p>
+                    <p className="mt-2.5 max-w-[40ch] text-[14px] leading-[1.6] text-muted lg:mt-4 lg:text-[15.5px] lg:leading-[1.7]">{v.detail}</p>
                   </div>
 
-                  <div className="mt-8 lg:col-span-4 lg:mt-0">
+                  {/* Compact: includes as small pills */}
+                  <ul className="mt-4 flex flex-wrap gap-1.5 lg:hidden">
+                    {v.includes.map((item) => (
+                      <li key={item} className="rounded-full border border-ink/10 px-2.5 py-1 text-[12px] text-muted">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="hidden lg:col-span-4 lg:mt-0 lg:block">
                     <p className="font-display text-[14.5px] font-semibold text-ink">Includes</p>
                     <ul className="mt-5">
                       {v.includes.map((item) => (

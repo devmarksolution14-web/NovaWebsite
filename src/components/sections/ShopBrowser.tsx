@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { SearchX, X } from "lucide-react";
+import { ChevronDown, Search, SearchX, X } from "lucide-react";
 import { categories, searchProducts, shopHref, type CategoryFilter, type Product } from "@/lib/products";
 import { ProductTile } from "@/components/ui/ProductCard";
 import { Button, linkCta } from "@/components/ui/Button";
@@ -23,6 +23,30 @@ const ALL_INTRO =
 function intro(category: CategoryFilter) {
   if (category === "All") return ALL_INTRO;
   return collections.find((c) => c.shopCategory === category)?.description ?? ALL_INTRO;
+}
+
+type Sort = "featured" | "price-asc" | "price-desc";
+
+const SORTS: { value: Sort; label: string }[] = [
+  { value: "featured", label: "Featured" },
+  { value: "price-asc", label: "Price: low to high" },
+  { value: "price-desc", label: "Price: high to low" },
+];
+
+/** "Rs. 1,25,000" -> 125000. Pieces without a price sort last either way. */
+const priceValue = (p: Product) => (p.price ? Number(p.price.replace(/[^0-9]/g, "")) || null : null);
+
+function sortProducts(items: Product[], sort: Sort): Product[] {
+  if (sort === "featured") return items;
+  const dir = sort === "price-asc" ? 1 : -1;
+  return [...items].sort((a, b) => {
+    const pa = priceValue(a);
+    const pb = priceValue(b);
+    if (pa === null && pb === null) return 0;
+    if (pa === null) return 1;
+    if (pb === null) return -1;
+    return (pa - pb) * dir;
+  });
 }
 
 type Cell =
@@ -64,6 +88,7 @@ export function ShopBrowser({
   const router = useRouter();
   const [category, setCategory] = useState<CategoryFilter>(initialCategory);
   const [query, setQuery] = useState(initialQuery);
+  const [sort, setSort] = useState<Sort>("featured");
 
   // The URL we last wrote ourselves, so our own updates don't echo back.
   const pushed = useRef(shopHref(initialCategory === "All" ? undefined : initialCategory, initialQuery.trim() || undefined));
@@ -85,9 +110,9 @@ export function ShopBrowser({
   }, [category, query, router]);
 
   const q = query.trim();
-  const results = searchProducts(query, category);
+  const results = sortProducts(searchProducts(query, category), sort);
   const cells: Cell[] =
-    category === "All" && !q
+    category === "All" && !q && sort === "featured"
       ? editorialLayout(results)
       : results.map((p) => ({ kind: "product", product: p, className: "lg:col-span-2" }));
   const wa = whatsappLink("Hi Nova Decor, I'm looking for a piece I couldn't find on your website.");
@@ -98,7 +123,7 @@ export function ShopBrowser({
       {/* Header */}
       <div className="grid grid-cols-1 gap-12 pb-16 pt-16 sm:pt-24 lg:grid-cols-12 lg:items-end lg:pb-24 lg:pt-36">
         <div className="lg:col-span-5 lg:col-start-2">
-          <h1 className="text-[20px] font-semibold tracking-[-0.01em] text-ink">{category}</h1>
+          <h1 className="text-[clamp(1.6rem,2.4vw,2.1rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-ink">{category}</h1>
           <p className="mt-10 max-w-[46ch] text-[15.5px] leading-[1.6] text-ink">{intro(category)}</p>
           {q && (
             <p className="mt-6 flex items-center gap-3 text-[13px] text-muted" aria-live="polite">
@@ -136,6 +161,55 @@ export function ShopBrowser({
               );
             })}
           </ul>
+
+          {/* Search, then sort by price to its right */}
+          <div className="mt-8 flex items-end gap-5 sm:gap-8">
+            <form
+              role="search"
+              onSubmit={(e) => e.preventDefault()}
+              className="flex min-w-0 flex-1 items-center gap-2.5 border-b border-ink/25 pb-2 transition-colors focus-within:border-ink lg:w-[260px] lg:flex-none"
+            >
+              <Search size={15} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted" />
+              <label htmlFor="shop-search" className="sr-only">
+                Search pieces
+              </label>
+              <input
+                id="shop-search"
+                type="search"
+                autoComplete="off"
+                placeholder="Search pieces"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="min-w-0 flex-1 bg-transparent text-[14px] text-ink placeholder:text-muted/80 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="shrink-0 text-muted transition-colors hover:text-ink"
+                >
+                  <X size={14} aria-hidden />
+                </button>
+              )}
+            </form>
+
+            <label className="relative flex shrink-0 items-center border-b border-ink/25 pb-2 transition-colors focus-within:border-ink hover:border-ink">
+              <span className="sr-only">Sort pieces</span>
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value as Sort)}
+                className="cursor-pointer appearance-none bg-transparent pr-6 text-[12px] uppercase tracking-[0.04em] text-ink focus:outline-none"
+              >
+                {SORTS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.value === "featured" ? "Sort by price" : o.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={14} strokeWidth={1.8} aria-hidden className="pointer-events-none absolute right-0 top-[3px] text-muted" />
+            </label>
+          </div>
         </nav>
       </div>
 

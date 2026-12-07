@@ -94,6 +94,20 @@
     letter-spacing: -0.025em;
   }
 
+  /* Section label marker: one small Warm Coral dot, the brand's single point of emphasis.
+     Coral stays a shape, never text (too low contrast on light backgrounds). */
+  .label-dot::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 10px;
+    border-radius: 9999px;
+    background: theme("colors.coral");
+    vertical-align: middle;
+    transform: translateY(-1px);
+  }
+
   .link-underline {
     position: relative;
   }
@@ -109,7 +123,8 @@
     transform-origin: left;
     transition: transform 0.4s var(--ease-editorial);
   }
-  .link-underline:hover::after {
+  .link-underline:hover::after,
+  a:hover > .link-underline::after {
     transform: scaleX(1);
   }
 }

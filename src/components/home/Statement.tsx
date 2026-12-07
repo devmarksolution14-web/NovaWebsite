@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { LineArt } from "@/components/ui/LineArt";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Media } from "@/components/ui/Media";
@@ -101,9 +102,12 @@ export function Statement() {
   return (
     <section id="story" aria-labelledby="story-label" className="relative z-10 bg-white py-24 sm:py-32 lg:py-40">
       <Container className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-12">
-        <p id="story-label" className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink lg:col-span-3 lg:pt-4">
-          Who we are
-        </p>
+        <div className="lg:col-span-3 lg:pt-4">
+          <p id="story-label" className="label-dot font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">
+            Who we are
+          </p>
+          <LineArt name="Vases" className="mt-12 hidden h-20 lg:block" />
+        </div>
 
         <div className="lg:col-span-9">
           <p

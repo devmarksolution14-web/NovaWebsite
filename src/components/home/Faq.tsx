@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
+import { LineArt } from "@/components/ui/LineArt";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { faqs, faqTopics, type FaqTopic } from "@/lib/content";
@@ -42,7 +43,7 @@ export function Faq() {
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[120px]">
             <Reveal>
-              <p className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">Questions</p>
+              <p className="label-dot font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">Questions</p>
               <h2
                 id={`${id}-title`}
                 className="mt-6 font-display text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.02em] text-ink"
@@ -73,7 +74,7 @@ export function Faq() {
                         aria-hidden
                         className={cn(
                           "h-[7px] w-[7px] rounded-full border transition-colors",
-                          active ? "border-teal-600 bg-teal-600" : "border-muted/50 group-hover:border-ink",
+                          active ? "border-coral bg-coral" : "border-muted/50 group-hover:border-ink",
                         )}
                       />
                       <span>{label === "All" ? "All questions" : label}</span>
@@ -86,6 +87,7 @@ export function Faq() {
                 );
               })}
             </ul>
+            <LineArt name="SingleSofa" className="mt-12 hidden h-24 lg:block" />
           </div>
         </div>
 

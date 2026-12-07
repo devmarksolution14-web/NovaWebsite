@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, MessageCircle } from "lucide-react";
-import { linkCta } from "@/components/ui/Button";
+import { Check } from "lucide-react";
+import { linkCta, WhatsAppIcon } from "@/components/ui/Button";
 import { site, whatsappLink } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
@@ -151,7 +151,7 @@ export function ContactForm() {
         )}
         {status === "handed-off" && (
           <p className="flex items-start gap-3 border-l-2 border-teal-600 bg-teal-50 px-5 py-4 text-[14.5px] text-teal-900">
-            <MessageCircle size={17} aria-hidden className="mt-0.5 shrink-0" />
+            <WhatsAppIcon size={17} className="mt-0.5" />
             We’ve opened WhatsApp with your message. Press send there to reach our team.
           </p>
         )}

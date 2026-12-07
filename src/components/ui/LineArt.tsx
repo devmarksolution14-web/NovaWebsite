@@ -31,13 +31,21 @@ const art = {
   Wardrove: [276, 376],
 } as const;
 
-export type LineArtName = keyof typeof art;
+/** Drawn for the site in the same style; kept apart in /public/line-art. */
+const custom = {
+  Design: [312, 350],
+  Craft: [410, 200],
+  Comfort: [364, 280],
+} as const;
+
+export type LineArtName = keyof typeof art | keyof typeof custom;
 
 export function LineArt({ name, className, priority }: { name: LineArtName; className?: string; priority?: boolean }) {
-  const [width, height] = art[name];
+  const isCustom = name in custom;
+  const [width, height] = isCustom ? custom[name as keyof typeof custom] : art[name as keyof typeof art];
   return (
     <Image
-      src={`/Nova%20Line%20Art/${name}.svg`}
+      src={isCustom ? `/line-art/${name}.svg` : `/Nova%20Line%20Art/${name}.svg`}
       alt=""
       aria-hidden
       width={width}

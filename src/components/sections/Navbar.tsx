@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, MessageCircle, Search, X } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Menu, Search, X } from "lucide-react";
+import { Button, WhatsAppIcon } from "@/components/ui/Button";
 import { site, whatsappLink } from "@/lib/content";
 import { categories, getProduct, productHref, searchProducts, shopHref } from "@/lib/products";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -81,6 +81,15 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
         const hero = document.getElementById("hero");
         const limit = (hero?.offsetHeight ?? window.innerHeight) - 64;
         setPastHero(y > limit);
+      }
+      // Below lg: the floating bar stays put while scrolling and only slides away once the
+      // "Get in touch" section (or, on pages without one, the footer) reaches it.
+      if (!window.matchMedia("(min-width: 1024px)").matches) {
+        const stop = document.getElementById("contact") ?? document.querySelector("footer");
+        const reached = !!stop && stop.getBoundingClientRect().top <= 120;
+        setHidden(!pinned.current && reached);
+        lastY = y;
+        return;
       }
       const delta = y - lastY;
       if (Math.abs(delta) < 6) return;
@@ -453,7 +462,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
                     aria-label="Message us on WhatsApp"
                     className="flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-60"
                   >
-                    <MessageCircle size={20} strokeWidth={1.6} aria-hidden />
+                    <WhatsAppIcon size={20} />
                   </a>
                 )}
               </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site, collections, mailLink } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { shopHref } from "@/lib/products";
 
 export function Footer() {
@@ -61,9 +62,10 @@ export function Footer() {
                     {...(s.href
                       ? { href: s.href, target: "_blank", rel: "noopener noreferrer" }
                       : { "aria-disabled": true })}
-                    className="link-underline text-[13px] text-paper/70 hover:text-paper"
+                    className="group/social inline-flex items-center gap-2 text-[13px] text-paper/70 transition-colors hover:text-paper"
                   >
-                    {s.label}
+                    <SocialIcon name={s.label} size={14} />
+                    <span className="link-underline">{s.label}</span>
                   </a>
                 </li>
               ))}

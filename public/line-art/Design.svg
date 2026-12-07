@@ -1,0 +1,24 @@
+<svg width="312" height="350" viewBox="14 16 312 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="rotate(-4 155 225)">
+<rect x="30" y="100" width="250" height="240" rx="4" fill="white" stroke-width="2.53687" stroke="#6F8283" stroke-opacity="0.85"/>
+<path d="M248 100V124H280" stroke-width="1.845" stroke-linecap="round" stroke-linejoin="round" stroke="#6F8283" stroke-opacity="0.5"/>
+</g>
+<path d="M70 168L82 250M82 250L172 246M88 250L84 304M166 246L172 304M70 168Q86 160 96 170L104 246" stroke-width="1.845" stroke-linecap="round" stroke-linejoin="round" stroke="#6F8283" stroke-opacity="0.5"/>
+<path d="M98 226L170 224" stroke-width="1.845" stroke-linecap="round" stroke-dasharray="3 6" stroke="#6F8283" stroke-opacity="0.5"/>
+<path d="M70 320H172M70 313V327M172 313V327" stroke-width="1.845" stroke-linecap="round" stroke="#6F8283" stroke-opacity="0.5"/>
+<path d="M295 251A82 82 0 0 0 186 185" stroke-width="1.845" stroke-linecap="round" stroke-dasharray="4 7" stroke="#6F8283" stroke-opacity="0.5"/>
+<path d="M247 66L257 68L218 248L214 264L210 246Z" fill="#E6F3F3" stroke-width="2.53687" stroke-linejoin="round" stroke="#6F8283" stroke-opacity="0.85"/>
+<path d="M247 68L257 66L300 236L292 238Z" fill="#E6F3F3" stroke-width="2.53687" stroke-linejoin="round" stroke="#6F8283" stroke-opacity="0.85"/>
+<path d="M292 238L300 236L298 254Z" fill="white" stroke-width="2.53687" stroke-linejoin="round" stroke="#6F8283" stroke-opacity="0.85"/>
+<rect x="246" y="20" width="12" height="28" rx="6" fill="#E6F3F3" stroke-width="2.53687" stroke="#6F8283" stroke-opacity="0.85"/>
+<circle cx="252" cy="60" r="13" fill="white" stroke-width="2.53687" stroke="#6F8283" stroke-opacity="0.85"/>
+<circle cx="252" cy="60" r="3.5" fill="#E6F3F3" stroke-width="1.845" stroke="#6F8283" stroke-opacity="0.5"/>
+<g transform="rotate(-8 200 334)">
+<rect x="90" y="326" width="200" height="16" fill="#E6F3F3" stroke-width="2.53687" stroke-linejoin="round" stroke="#6F8283" stroke-opacity="0.85"/>
+<path d="M90 334H290" stroke-width="1.845" stroke-linecap="round" stroke="#6F8283" stroke-opacity="0.5"/>
+<path d="M290 326L318 334L290 342Z" fill="white" stroke-width="2.53687" stroke-linejoin="round" stroke="#6F8283" stroke-opacity="0.85"/>
+<path d="M309 331.4L318 334L309 336.6" stroke-width="1.845" stroke-linecap="round" stroke-linejoin="round" stroke="#6F8283" stroke-opacity="0.5"/>
+<rect x="68" y="326" width="22" height="16" rx="3" fill="white" stroke-width="2.53687" stroke="#6F8283" stroke-opacity="0.85"/>
+<path d="M80 326V342" stroke-width="1.845" stroke-linecap="round" stroke="#6F8283" stroke-opacity="0.5"/>
+</g>
+</svg>

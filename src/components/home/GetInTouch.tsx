@@ -1,3 +1,4 @@
+import { LineArt } from "@/components/ui/LineArt";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Media } from "@/components/ui/Media";
@@ -11,6 +12,7 @@ export function GetInTouch() {
     <section id="contact" className="py-24 sm:py-28 lg:py-32">
       <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal delay={0.1} className="order-2 lg:order-1 lg:col-span-4">
+          <LineArt name="Toplamp" className="mb-8 hidden h-24 lg:block" />
           <Kicker>Get in touch</Kicker>
           <h2 className="mt-3 text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight tracking-[-0.02em]">Let’s plan your space.</h2>
           <p className="mt-4 max-w-[36ch] text-[15px] leading-relaxed text-muted">

@@ -46,6 +46,7 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "Montserrat", "Urbanist", "Arial", "sans-serif"],
         sans: ["var(--font-sans)", "DM Sans", "Urbanist", "Arial", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "Menlo", "monospace"],
       },
       maxWidth: {

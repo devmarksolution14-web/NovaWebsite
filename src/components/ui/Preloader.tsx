@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { Wordmark } from "@/components/ui/Wordmark";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
@@ -16,6 +17,7 @@ const MAX_MS = 6000; // never hold the page longer than this
 export function Preloader() {
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
+  const lenis = useLenis();
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -55,6 +57,13 @@ export function Preloader() {
   useEffect(() => {
     if (done) document.body.style.overflow = "";
   }, [done]);
+
+  // Hold the smooth scroller still while the loader is up, so the page underneath can't drift.
+  useEffect(() => {
+    if (!lenis) return;
+    if (done) lenis.start();
+    else lenis.stop();
+  }, [done, lenis]);
 
   const pct = Math.round(progress);
 

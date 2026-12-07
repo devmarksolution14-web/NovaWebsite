@@ -18,7 +18,9 @@ export function Footer() {
               {site.oneLiner}
             </p>
             <address className="mt-6 not-italic text-[13.5px] leading-relaxed text-paper/75">
-              {site.location} · Showroom coming soon
+              {site.showroom.name}
+              <br />
+              {site.showroom.address}
               <br />
               <a href={mailLink()} className="link-underline text-paper/80">
                 {site.email}
@@ -56,9 +58,9 @@ export function Footer() {
               {site.social.map((s) => (
                 <li key={s.label}>
                   <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(s.href
+                      ? { href: s.href, target: "_blank", rel: "noopener noreferrer" }
+                      : { "aria-disabled": true })}
                     className="link-underline text-[13px] text-paper/70 hover:text-paper"
                   >
                     {s.label}

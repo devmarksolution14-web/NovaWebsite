@@ -3,10 +3,25 @@
  *
  * Source: Nova Decor Brand Application Manual (Social Media Strategy &
  * Guidelines v1.0). Rule from the manual: claims must be true and provable.
- * Do NOT add warranty terms, delivery times, payment methods, a showroom
- * address/date, "no tools needed", customer quotes or statistics until
+ * Do NOT add warranty terms, delivery times, payment methods, "no tools
+ * needed", customer quotes or statistics until
  * Nova Decor has confirmed them in writing.
  */
+
+/**
+ * Google Maps iframe src for a place. Uses the Maps Embed API (free, needs a
+ * browser key restricted to your domain) when NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY
+ * is set, otherwise Google's key-free embed URL so the map still shows.
+ */
+function mapEmbedUrl(place: string) {
+  const q = encodeURIComponent(place);
+  const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY;
+  return key
+    ? `https://www.google.com/maps/embed/v1/place?key=${key}&q=${q}&zoom=16`
+    : `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
+}
+
+export type SocialLabel = "Instagram" | "Facebook" | "TikTok" | "LinkedIn" | "YouTube";
 
 export const site = {
   name: "Nova Decor",
@@ -50,16 +65,21 @@ export const site = {
   hours: "",
 
   /**
-   * Showroom. TODO(Nova Decor): fill in once the showroom is confirmed.
-   * - address: full street address
-   * - mapEmbedUrl: Google Maps "Share > Embed a map" src URL (shows a live map)
-   * - directionsUrl: Google Maps link for the "Get directions" CTA
-   * While empty, the Contact page shows "Showroom coming soon" and a map placeholder.
+   * Store location, from the NOVA DECORIUM Google Business Profile.
+   * The map uses the Google Maps Embed API when NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY
+   * is set (see .env.example), and Google's key-free embed otherwise.
    */
   showroom: {
-    address: "",
-    mapEmbedUrl: "",
-    directionsUrl: "",
+    name: "NOVA DECORIUM",
+    address: "Loktantrik Chowk, Tarakeshwar, Bagmati Province 44600",
+    street: "Loktantrik Chowk",
+    locality: "Tarakeshwar",
+    region: "Bagmati Province",
+    postalCode: "44600",
+    mapEmbedUrl: mapEmbedUrl("NOVA DECORIUM, Loktantrik Chowk, Tarakeshwar, Bagmati Province 44600"),
+    directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+      "NOVA DECORIUM, Loktantrik Chowk, Tarakeshwar, Bagmati Province 44600",
+    )}`,
   },
 
   /**
@@ -76,11 +96,17 @@ export const site = {
    */
   newsletterAction: "",
 
-  /** Live / registered handles only. Add LinkedIn, YouTube and Facebook URLs once created. */
+  /**
+   * Social profiles. LinkedIn and YouTube are not created yet: their `href` is
+   * empty, so they render as inert placeholders. Paste the URL once each exists.
+   */
   social: [
-    { label: "TikTok", handle: "@novadecornepal", href: "https://www.tiktok.com/@novadecornepal" },
     { label: "Instagram", handle: "@novadecornepal", href: "https://www.instagram.com/novadecornepal" },
-  ],
+    { label: "Facebook", handle: "novadecornepal", href: "https://www.facebook.com/novadecornepal" },
+    { label: "TikTok", handle: "@novadecornepal", href: "https://www.tiktok.com/@novadecornepal" },
+    { label: "LinkedIn", handle: "", href: "" },
+    { label: "YouTube", handle: "", href: "" },
+  ] as { label: SocialLabel; handle: string; href: string }[],
 };
 
 export const whatsappLink = (message?: string) =>
@@ -221,24 +247,28 @@ export const values = [
     body: "Premium materials and careful factory finishing.",
     detail:
       "Every Nova piece is factory-made to consistent quality standards, with careful finishing you can see and feel, piece after piece.",
+    includes: ["Factory-made pieces", "Consistent quality standards", "Premium materials", "Careful finishing"],
   },
   {
     title: "Simple by design",
     body: "Flat-packed and easy to assemble.",
     detail:
       "Each piece arrives flat-packed with a step-by-step assembly guide, so it comes together easily at home. Good design should not be complicated.",
+    includes: ["Flat-packed delivery", "Step-by-step assembly guide", "Help from our team if you get stuck", "Pieces designed to work together"],
   },
   {
     title: "Made to move",
     body: "Adaptable furniture for changing lives.",
     detail:
       "Packed flat to travel safely up stairs, into lifts and on to your next address. Furniture that fits your life, and moves with it.",
+    includes: ["Packed flat to travel safely", "Easy up stairs and into lifts", "Ready for your next home", "Adaptable for changing lives"],
   },
   {
     title: "Honest service",
     body: "Clear information and reliable delivery.",
     detail:
       "Clear information and reliable delivery across Nepal from Kathmandu. Message us anytime and we’ll help you choose the right piece.",
+    includes: ["Clear sizes, finishes and prices", "Delivery across Nepal from Kathmandu", "A delivery estimate before you order", "Help choosing on WhatsApp"],
   },
 ] as const;
 
@@ -250,33 +280,72 @@ export const foundation = {
     "Quality you can feel, design you will love, and furniture that fits your life.",
 };
 
-export const faqs = [
+/** FAQ topics, in the order they appear in the filter list. */
+export const faqTopics = ["Ordering", "Delivery and assembly", "Design and projects", "About Nova"] as const;
+export type FaqTopic = (typeof faqTopics)[number];
+
+/** Homepage FAQ. Only confirmed facts: no delivery times, warranty or payment terms until Nova Decor confirms them. */
+export const faqs: { q: string; a: string; topic: FaqTopic }[] = [
   {
+    topic: "Ordering",
     q: "How do I order?",
     a: "Message us with the piece you like, or the room you are furnishing. We’ll share sizes, finishes, prices and delivery details, then confirm your order with you.",
   },
   {
+    topic: "Ordering",
+    q: "How can I get in touch?",
+    a: "The quickest way is WhatsApp or a call on +977 982-0150789. You can also send us a message through the contact page and we’ll reply there.",
+  },
+  {
+    topic: "Delivery and assembly",
     q: "Do you deliver outside Kathmandu?",
     a: "Yes. We deliver across Nepal from Kathmandu. Delivery time depends on where you live, so send us your city and we’ll give you an estimate before you order.",
   },
   {
+    topic: "Delivery and assembly",
     q: "Is the furniture difficult to assemble?",
     a: "No. Every piece arrives flat-packed with a step-by-step assembly guide. If you get stuck at any point, message us and our team will guide you.",
   },
   {
+    topic: "Delivery and assembly",
     q: "Why flat-packed?",
     a: "Flat-packing protects each piece on the road and makes it easy to carry up stairs, into lifts and on to your next home. It’s what we mean by made to move.",
   },
   {
+    topic: "Design and projects",
     q: "Can you help me plan a whole room?",
     a: "Yes. Nova Interior Design helps you plan a space from the first idea to the finished room, with furniture from across the Nova range. Book a consultation to get started.",
   },
   {
+    topic: "Design and projects",
     q: "Do you work with designers, builders and businesses?",
     a: "Yes. We supply interior designers, architects, builders and businesses with a consistent factory finish for project and bulk orders. Get in touch with your requirements.",
   },
   {
-    q: "Do you have a showroom?",
-    a: "Our showroom in Kathmandu is coming soon. Until then, message us for the catalogue, photos and advice on choosing the right piece.",
+    topic: "About Nova",
+    q: "What does Nova Decor make?",
+    a: "Five collections for the whole home: Nova Kitchen, sofas, mirrors, decor pieces and complete interiors, all designed to sit well together.",
   },
-] as const;
+  {
+    topic: "About Nova",
+    q: "Who is behind Nova Decor?",
+    a: "Nova Decor is a brand of H.D Nepal Ventures Pvt. Ltd., based in Kathmandu, Nepal.",
+  },
+  {
+    topic: "About Nova",
+    q: "Where can I see Nova Decor in person?",
+    a: "You can visit us at Loktantrik Chowk, Tarakeshwar. Directions are on our contact page, or message us for the catalogue, photos and advice on choosing the right piece.",
+  },
+];
+
+/**
+ * Homepage "Who we are" numbers. Only true, current facts.
+ * TODO(Nova Decor): replace with confirmed figures (e.g. homes furnished,
+ * districts delivered to) once you have them. Keep `value` numeric.
+ */
+export const stats: { value: number; suffix?: string; pad?: number; label: string }[] = [
+  { value: 5, pad: 2, label: "Collections" },
+  { value: 100, suffix: "%", label: "Flat-packed for delivery" },
+  { value: 1, pad: 2, label: "Brand for the whole home" },
+];
+

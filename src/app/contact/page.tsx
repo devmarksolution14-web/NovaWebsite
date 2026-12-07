@@ -8,6 +8,7 @@ import { Media } from "@/components/ui/Media";
 import { Reveal } from "@/components/ui/Reveal";
 import { Kicker } from "@/components/home/Kicker";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { LineArt } from "@/components/ui/LineArt";
 import { mailLink, site, whatsappLink } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -51,7 +52,9 @@ export default function ContactPage() {
       <Navbar />
       <main id="main" className="bg-paper">
         {/* 1. Hero */}
-        <section aria-labelledby="contact-heading" className="pt-14 sm:pt-20 lg:pt-24">
+        <section aria-labelledby="contact-heading" className="relative pt-14 sm:pt-20 lg:pt-24">
+          {/* A pendant lamp hanging from the top of the page */}
+          <LineArt name="Toplamp" priority className="absolute right-[6%] top-0 hidden h-28 lg:block xl:right-[10%]" />
           <Container>
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
               <Reveal className="lg:col-span-7">
@@ -113,7 +116,9 @@ export default function ContactPage() {
               </InfoBlock>
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6">
+            <Reveal delay={0.1} className="relative lg:col-span-7 lg:col-start-6">
+              {/* A plant standing beside the form */}
+              <LineArt name="Plant" className="absolute bottom-0 left-0 hidden h-40 -translate-x-[120%] xl:block" />
               <div className="border border-stone bg-white p-6 sm:p-10 lg:p-14">
                 <h2 className="text-[clamp(1.25rem,1.8vw,1.6rem)] tracking-[-0.02em]">Send us a message</h2>
                 <p className="mb-10 mt-3 text-[14.5px] text-muted">Fields marked * are required.</p>
@@ -129,10 +134,16 @@ export default function ContactPage() {
             <Reveal className="lg:col-span-4">
               <Kicker>Find us</Kicker>
               <h2 id="find-heading" className="mt-4 max-w-[14ch] text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.02em]">
-                Find your way to Nova Decors.
+                Find your way to Nova Decor.
               </h2>
               <address className="mt-8 not-italic text-[15.5px] leading-relaxed text-ink">
-                {address || (
+                {address ? (
+                  <>
+                    <span className="font-medium">{site.showroom.name}</span>
+                    <br />
+                    {address}
+                  </>
+                ) : (
                   <>
                     {site.location}
                     <br />
@@ -145,14 +156,16 @@ export default function ContactPage() {
                   {directionsUrl ? "Get directions" : "Ask us for directions"}
                 </Button>
               )}
+              <LineArt name="Vases" className="mt-16 hidden h-20 lg:block" />
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6">
               {mapEmbedUrl ? (
                 <iframe
                   src={mapEmbedUrl}
-                  title="Map showing the Nova Decor showroom"
+                  title={`Google Map showing ${site.showroom.name}, ${address}`}
                   loading="lazy"
+                  allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
                   className="aspect-[4/3] w-full border-0 grayscale-[30%]"
                 />
@@ -185,7 +198,7 @@ export default function ContactPage() {
         </section>
 
         {/* 4. Final CTA */}
-        <section aria-labelledby="contact-cta" className="py-24 sm:py-28 lg:py-36">
+        <section aria-labelledby="contact-cta" className="pt-24 sm:pt-28 lg:pt-36">
           <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
             <Reveal className="lg:col-span-5">
               <Media slot="contactCta" sizes="(max-width: 1024px) 100vw, 42vw" />
@@ -198,6 +211,12 @@ export default function ContactPage() {
               <Button href="/shop" className="mt-9">
                 Explore our collection
               </Button>
+            </Reveal>
+          </Container>
+          {/* A furnished room, standing on the footer (as on the About page) */}
+          <Container className="mt-24 sm:mt-28">
+            <Reveal>
+              <LineArt name="AllTogether" className="mx-auto h-auto w-full max-w-[1100px]" />
             </Reveal>
           </Container>
         </section>

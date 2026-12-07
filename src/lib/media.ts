@@ -235,6 +235,64 @@ export const images = {
     file: "Categories/Nova Decors.png",
     section: "Contact: final CTA",
   },
+
+  /* Homepage "Who we are" panel: small square tiles */
+  story1: {
+    src: "/images/Categories/Nova%20Kitchen.png",
+    alt: "Walnut kitchen with a white island and bar stools",
+    ratio: "1 / 1",
+    note: "Square detail or room shot",
+    file: "Categories/Nova Kitchen.png",
+    section: "Who we are panel",
+  },
+  story2: {
+    src: "/images/Approach/Approach3.png",
+    alt: "Bouclé armchair beside a mirrored side table",
+    ratio: "1 / 1",
+    note: "Square detail or room shot",
+    file: "Approach/Approach3.png",
+    section: "Who we are panel",
+  },
+  story3: {
+    src: "/images/nova/console-wave-mirror.jpg",
+    alt: "Sculpted wooden console and organic mirror",
+    ratio: "1 / 1",
+    note: "Square detail or room shot",
+    file: "nova/console-wave-mirror.jpg",
+    section: "Who we are panel",
+  },
+  story4: {
+    src: "/images/Approach/Approach1.png",
+    alt: "Living room with a grey sofa and an amber armchair",
+    ratio: "1 / 1",
+    note: "Square detail or room shot",
+    file: "Approach/Approach1.png",
+    section: "Who we are panel",
+  },
+  story5: {
+    src: "/images/Categories/Nova%20Mirror.png",
+    alt: "Oval wooden mirror above a light oak desk",
+    ratio: "1 / 1",
+    note: "Square detail or room shot",
+    file: "Categories/Nova Mirror.png",
+    section: "Who we are panel",
+  },
+  story6: {
+    src: "/images/nova/sideboard-fluted.jpg",
+    alt: "Fluted wooden sideboard in warm light",
+    ratio: "1 / 1",
+    note: "Square detail or room shot",
+    file: "nova/sideboard-fluted.jpg",
+    section: "Who we are panel",
+  },
+  story7: {
+    src: "/images/Approach/Approach4.png",
+    alt: "Grey rocking chair and oak side table",
+    ratio: "1 / 1",
+    note: "Square detail or room shot",
+    file: "Approach/Approach4.png",
+    section: "Who we are panel",
+  },
 } satisfies Record<string, MediaSlot>;
 
 export type MediaKey = keyof typeof images;

@@ -2,8 +2,8 @@ import { cn } from "@/lib/cn";
 
 /**
  * Nova Decor logo, from the supplied files only (never recoloured).
- * - `onDark`: white logo with cyan O, for Teal 600 or darker (logo-v3.png)
- * - default:  dark logo with cyan O, for white / Teal 50 (logo-dark.png)
+ * - `onDark`: white lettering with cyan O, for Teal 600 or darker (logo-light.png)
+ * - default:  original Version 3 logo, for white / Teal 50 (logo.png)
  */
 export function Wordmark({
   className,
@@ -17,7 +17,7 @@ export function Wordmark({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={onDark ? "/images/logo-v3.png" : "/images/logo-dark.png"}
+      src={onDark ? "/images/logo-light.png" : "/images/logo.png"}
       alt="Nova Decor"
       height={height}
       className={cn(className)}

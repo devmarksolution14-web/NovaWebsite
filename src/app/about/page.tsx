@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Media } from "@/components/ui/Media";
 import { Reveal } from "@/components/ui/Reveal";
 import { Kicker } from "@/components/home/Kicker";
+import { LineArt, type LineArtName } from "@/components/ui/LineArt";
 import { site } from "@/lib/content";
 import type { MediaKey } from "@/lib/media";
 
@@ -16,10 +17,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const principles = [
-  { title: "Thoughtful design", body: "Furniture that brings aesthetics and functionality together." },
-  { title: "Quality & craftsmanship", body: "A focus on quality, detail and lasting value." },
-  { title: "Everyday comfort", body: "Creating spaces that feel welcoming, comfortable and personal." },
+const principles: { title: string; body: string; art: LineArtName }[] = [
+  { title: "Thoughtful design", body: "Furniture that brings aesthetics and functionality together.", art: "ArchMirror" },
+  { title: "Quality & craftsmanship", body: "A focus on quality, detail and lasting value.", art: "Dresser" },
+  { title: "Everyday comfort", body: "Creating spaces that feel welcoming, comfortable and personal.", art: "SingleSofa" },
 ];
 
 /** Verified brand facts (brand manual). */
@@ -72,7 +73,8 @@ export default function AboutPage() {
             </div>
             <Reveal className="relative lg:col-span-5 lg:col-start-8">
               <Media slot="aboutHero" priority sizes="(max-width: 1024px) 100vw, 42vw" />
-              <Ring className="absolute -bottom-6 -left-6 hidden h-24 w-24 border-cyan/60 lg:block" />
+              {/* A plant standing beside the photo */}
+              <LineArt name="Plant" className="absolute bottom-0 left-0 hidden h-36 -translate-x-[115%] xl:block" />
             </Reveal>
           </Container>
         </section>
@@ -127,11 +129,15 @@ export default function AboutPage() {
                   delay={i * 0.08}
                   className="group border-b border-stone py-10 md:border-b-0 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0 lg:py-14"
                 >
-                  <span className="flex items-center gap-3 font-mono text-[12px] tracking-[0.06em] text-muted">
+                  <LineArt
+                    name={p.art}
+                    className="h-20 transition-transform duration-700 ease-editorial group-hover:-translate-y-1 lg:h-24"
+                  />
+                  <span className="mt-8 flex items-center gap-3 font-mono text-[12px] tracking-[0.06em] text-muted">
                     <Ring className="h-2.5 w-2.5 border-teal-600 transition-colors duration-500 group-hover:bg-teal-600" />
                     0{i + 1}
                   </span>
-                  <h3 className="mt-8 text-[clamp(1.25rem,1.7vw,1.5rem)] tracking-[-0.02em]">{p.title}</h3>
+                  <h3 className="mt-5 text-[clamp(1.25rem,1.7vw,1.5rem)] tracking-[-0.02em]">{p.title}</h3>
                   <p className="mt-3 max-w-[30ch] text-[15px] leading-relaxed text-muted">{p.body}</p>
                 </Reveal>
               ))}
@@ -185,17 +191,20 @@ export default function AboutPage() {
         </section>
 
         {/* 6. CTA */}
-        <section aria-labelledby="about-cta" className="py-28 sm:py-36">
+        <section aria-labelledby="about-cta" className="pt-28 sm:pt-36">
           <Container>
             <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
-              <Ring className="h-10 w-10 border-teal-600" />
-              <h2 id="about-cta" className="mt-8 text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.02em]">
+              <h2 id="about-cta" className="text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.02em]">
                 Let’s create a space you’ll love.
               </h2>
               <p className="mt-5 text-[16px] leading-relaxed text-muted">Discover furniture that brings your vision to life.</p>
               <Button href="/contact" className="mt-9">
                 Get in touch
               </Button>
+            </Reveal>
+            {/* A furnished room, standing on the footer */}
+            <Reveal delay={0.1} className="mt-20 sm:mt-24">
+              <LineArt name="AllTogether" className="mx-auto h-auto w-full max-w-[1100px]" />
             </Reveal>
           </Container>
         </section>

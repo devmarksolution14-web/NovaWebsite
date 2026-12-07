@@ -40,7 +40,7 @@ function NavLabel({ children }: { children: React.ReactNode }) {
 
 /**
  * Fixed header with the logo centred and two numbered links either side.
- * `overlay`: transparent with white type over the hero, solid once scrolled
+ * `overlay`: transparent with white type over the hero, solid dark teal once scrolled
  * past it. Hides on scroll down, returns on scroll up.
  */
 export function Navbar({ overlay = false }: { overlay?: boolean }) {
@@ -167,16 +167,22 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color,color] duration-500 ease-editorial",
+          "fixed z-50 transition-[transform,background-color,border-color,color] duration-500 ease-editorial",
+          // Below lg: a floating rounded bar with a gap all round, always solid so it reads over any content.
+          "inset-x-3 top-3 rounded-2xl border shadow-[0_10px_30px_-12px_rgba(11,63,64,0.45)] sm:inset-x-4",
+          // lg and up: full-width bar flush with the top (transparent over the hero, solid after it).
+          "lg:inset-x-0 lg:top-0 lg:rounded-none lg:border-x-0 lg:border-t-0 lg:border-b lg:shadow-none",
           solid
-            ? "border-stone bg-paper text-teal-900"
-            : "border-transparent bg-transparent text-white",
-          hidden && "-translate-y-full",
+            ? "border-white/10 bg-teal-900 text-white"
+            : // Over the hero: white pill below lg; transparent with white type on desktop.
+              "border-ink/10 bg-white text-teal-900 lg:border-transparent lg:bg-transparent lg:text-white",
+          // Hide upwards; below lg also clear the top gap so no sliver stays visible.
+          hidden && "-translate-y-[calc(100%+1rem)] lg:-translate-y-full",
         )}
         onFocusCapture={() => setHidden(false)}
       >
         {showBar && (
-          <div className="relative flex h-8 items-center justify-center bg-teal-50 px-10 text-center text-[12px] text-teal-900">
+          <div className="relative flex h-8 items-center justify-center rounded-t-[15px] bg-teal-600 px-10 text-center text-[12px] text-white lg:rounded-none">
             <p className="truncate">{site.announcement.text}</p>
             <button
               type="button"
@@ -193,68 +199,67 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
           onMouseLeave={closeShopHover}
           className="container-nova grid h-[60px] grid-cols-[1fr_auto_1fr] items-center gap-4"
         >
-          {/* Left */}
+          {/* Left: logo. Light version on dark teal (and over the desktop hero);
+              the original dark version on the white mobile pill over the hero. */}
           <div className="flex items-center">
+            <Link href="/" aria-label="Nova Decor home" onClick={closeAll} className="relative block">
+              <Wordmark onDark height={26} className={cn(!solid && "hidden lg:block")} />
+              {!solid && <Wordmark height={26} className="lg:hidden" />}
+            </Link>
+          </div>
+
+          {/* Centre: the three menus */}
+          <nav aria-label="Primary" className="hidden items-center gap-12 lg:flex xl:gap-16">
+            <button
+              type="button"
+              aria-expanded={shopOpen}
+              aria-controls="shop-menu"
+              onClick={() => setShopOpen((o) => !o)}
+              onMouseEnter={openShopHover}
+              className={cn("flex", linkCls)}
+            >
+              <NavLabel>Collection</NavLabel>
+            </button>
+            <Link href="/about" onClick={closeAll} className={cn("flex", linkCls)}>
+              <NavLabel>About</NavLabel>
+            </Link>
+            <Link href="/contact" onClick={closeAll} className={cn("flex", linkCls)}>
+              <NavLabel>Contact</NavLabel>
+            </Link>
+          </nav>
+
+          {/* Right: search (+ menu button on small screens) */}
+          <div className="col-start-3 flex items-center justify-end">
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Search furniture"
+              aria-expanded={searchOpen}
+              aria-controls="search-overlay"
+              className={cn("hidden lg:flex", linkCls)}
+            >
+              <span className="inline-flex h-5 items-center gap-3 font-mono text-[12.5px] uppercase leading-none tracking-[0.06em]">
+                <Search size={17} strokeWidth={1.8} aria-hidden />
+                <span>Search</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Search furniture"
+              className="flex h-11 w-11 items-center justify-center lg:hidden"
+            >
+              <Search size={20} strokeWidth={1.6} aria-hidden />
+            </button>
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open menu"
               aria-expanded={drawerOpen}
               aria-controls="nav-drawer"
-              className="-ml-2 flex h-11 w-11 items-center justify-center lg:hidden"
-            >
-              <Menu size={20} strokeWidth={1.6} aria-hidden />
-            </button>
-            <nav aria-label="Primary" className="hidden w-full grid-cols-[42%_1fr] items-center lg:grid">
-              <button
-                type="button"
-                aria-expanded={shopOpen}
-                aria-controls="shop-menu"
-                onClick={() => setShopOpen((o) => !o)}
-                onMouseEnter={openShopHover}
-                className={cn("w-fit", linkCls)}
-              >
-                <NavLabel>Collection</NavLabel>
-              </button>
-              <Link href="/about" onClick={closeAll} className={cn("w-fit", linkCls)}>
-                <NavLabel>About</NavLabel>
-              </Link>
-            </nav>
-          </div>
-
-          {/* Centre logo: white over the hero, dark once solid */}
-          <Link href="/" aria-label="Nova Decor home" onClick={closeAll} className="relative block">
-            <Wordmark onDark height={26} className={cn("transition-opacity duration-500", solid ? "opacity-0" : "opacity-100")} />
-            <Wordmark height={26} className={cn("absolute left-0 top-0 transition-opacity duration-500", solid ? "opacity-100" : "opacity-0")} />
-          </Link>
-
-          {/* Right */}
-          <div className="flex items-center justify-end">
-            <div className="hidden w-full items-center justify-between pl-[38%] lg:flex">
-              <Link href="/contact" onClick={closeAll} className={cn("w-fit", linkCls)}>
-                <NavLabel>Contact</NavLabel>
-              </Link>
-              <button
-                type="button"
-                onClick={openSearch}
-                aria-label="Search furniture"
-                aria-expanded={searchOpen}
-                aria-controls="search-overlay"
-                className={cn("flex", linkCls)}
-              >
-                <span className="inline-flex h-5 items-center gap-3 font-mono text-[12.5px] uppercase leading-none tracking-[0.06em]">
-                  <Search size={17} strokeWidth={1.8} aria-hidden />
-                  <span>Search</span>
-                </span>
-              </button>
-            </div>
-            <button
-              type="button"
-              onClick={openSearch}
-              aria-label="Search furniture"
               className="-mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
             >
-              <Search size={20} strokeWidth={1.6} aria-hidden />
+              <Menu size={20} strokeWidth={1.6} aria-hidden />
             </button>
           </div>
         </div>
@@ -331,7 +336,8 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: EASE }}
-              className="absolute inset-x-0 top-full max-h-[calc(100dvh-92px)] overflow-y-auto border-b border-stone bg-paper text-teal-900"
+              data-lenis-prevent
+              className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-2xl border border-stone bg-paper text-teal-900 shadow-[0_10px_30px_-12px_rgba(11,63,64,0.35)] lg:mt-0 lg:max-h-[calc(100dvh-92px)] lg:rounded-none lg:border-x-0 lg:border-t-0 lg:shadow-none"
             >
               <div className="container-nova pb-16 pt-10 sm:pt-14">
                 <form role="search" onSubmit={submitSearch} className="mx-auto max-w-[720px]">
@@ -412,7 +418,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
       {searchOpen && <div aria-hidden className="fixed inset-0 z-40" onClick={closeAll} />}
 
       {/* Pages without a full-bleed hero keep content clear of the fixed header */}
-      {!overlay && <div aria-hidden className={showBar ? "h-[92px]" : "h-[60px]"} />}
+      {!overlay && <div aria-hidden className={showBar ? "h-[108px] lg:h-[92px]" : "h-[76px] lg:h-[60px]"} />}
 
       {/* Mobile menu: full screen, plain links in the navbar's type */}
       <AnimatePresence>
@@ -426,6 +432,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
+            data-lenis-prevent
             className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-paper text-teal-900 lg:hidden"
           >
             <div className="container-nova flex h-[60px] shrink-0 items-center justify-between">

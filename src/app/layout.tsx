@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, DM_Sans, DM_Mono } from "next/font/google";
+import { Montserrat, DM_Sans, DM_Mono, Instrument_Serif } from "next/font/google";
 import { Providers } from "./providers";
 import { Preloader } from "@/components/ui/Preloader";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { SITE_URL } from "@/lib/siteUrl";
 import { site } from "@/lib/content";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 // Brand typefaces: Montserrat leads (headlines, labels), DM Sans explains (body).
@@ -27,6 +29,15 @@ const dmMono = DM_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-mono",
+  display: "swap",
+});
+
+// Editorial accent: italic second lines in large section headings only.
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -78,18 +89,21 @@ const organizationJsonLd = {
   name: site.name,
   legalName: site.legalName,
   url: SITE_URL,
-  logo: `${SITE_URL}/images/logo.jpg`,
-  image: `${SITE_URL}/images/logo.jpg`,
+  logo: `${SITE_URL}/images/logo.png`,
+  image: `${SITE_URL}/images/logo.png`,
   slogan: site.slogan,
   description: site.description,
   email: site.email,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Kathmandu",
+    streetAddress: site.showroom.street,
+    addressLocality: site.showroom.locality,
+    addressRegion: site.showroom.region,
+    postalCode: site.showroom.postalCode,
     addressCountry: "NP",
   },
   areaServed: { "@type": "Country", name: "Nepal" },
-  sameAs: site.social.map((s) => s.href),
+  sameAs: site.social.filter((s) => s.href).map((s) => s.href),
 };
 
 export default function RootLayout({
@@ -98,7 +112,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${dmSans.variable} ${dmMono.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${dmSans.variable} ${dmMono.variable} ${serif.variable}`}>
       <body>
         <script
           type="application/ld+json"
@@ -111,6 +125,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Providers>
+          <SmoothScroll />
           <Preloader />
           <FloatingWhatsApp />
           {children}

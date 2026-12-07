@@ -14,7 +14,7 @@ export function GetInTouch() {
           <Kicker>Get in touch</Kicker>
           <h2 className="mt-3 text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight tracking-[-0.02em]">Let’s plan your space.</h2>
           <p className="mt-4 max-w-[36ch] text-[15px] leading-relaxed text-muted">
-            Our Kathmandu showroom is coming soon. Until then, we’re one message away.
+            Visit us at {site.showroom.address}, or send us a message and we’ll help you choose.
           </p>
           <div className="mt-7 flex flex-col items-start gap-4">
             {wa && (
@@ -22,6 +22,7 @@ export function GetInTouch() {
                 Message us on WhatsApp
               </Button>
             )}
+            <Button href={site.showroom.directionsUrl}>Get directions</Button>
           </div>
         </Reveal>
         <Reveal className="order-1 lg:order-2 lg:col-span-7 lg:col-start-6">

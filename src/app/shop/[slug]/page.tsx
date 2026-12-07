@@ -133,20 +133,20 @@ export default function ProductPage({ params }: Params) {
 
             <div className="lg:col-span-5 lg:pt-4">
               <p className="eyebrow text-teal-600">{product.category}</p>
-              <h1 className="mt-4 text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.03em]">{product.name}</h1>
+              <h1 className="mt-4 text-balance text-[clamp(1.6rem,2.4vw,2.1rem)] font-semibold leading-[1.12] tracking-[-0.025em]">{product.name}</h1>
 
               {/* Pricing */}
               <div className="mt-6 border-y border-stone py-6">
                 {product.price ? (
                   <>
-                    <p className="font-display text-[30px] font-bold tracking-[-0.02em] text-teal-900">{product.price}</p>
+                    <p className="font-display text-[22px] font-bold tracking-[-0.02em] text-teal-900">{product.price}</p>
                     <p className="mt-1 text-[13.5px] text-muted">
                       {isService ? "Starting price. Final quote depends on your space." : "Delivery is quoted for your city."}
                     </p>
                   </>
                 ) : (
                   <>
-                    <p className="font-display text-[24px] font-bold tracking-[-0.02em] text-teal-900">
+                    <p className="font-display text-[19px] font-bold tracking-[-0.02em] text-teal-900">
                       {isService ? "Quoted for your space" : "Price on request"}
                     </p>
                     <p className="mt-1 text-[13.5px] text-muted">
@@ -158,9 +158,9 @@ export default function ProductPage({ params }: Params) {
                 )}
               </div>
 
-              <p className="mt-6 text-[16.5px] leading-[1.7] text-muted">{product.description}</p>
+              <p className="mt-6 text-[15.5px] leading-[1.7] text-muted">{product.description}</p>
               {!isService && (
-                <p className="mt-4 text-[16.5px] leading-[1.7] text-muted">
+                <p className="mt-4 text-[15.5px] leading-[1.7] text-muted">
                   Every Nova piece is factory-made to consistent quality standards, then flat-packed so it travels
                   safely and is easy to assemble.
                 </p>
@@ -168,7 +168,7 @@ export default function ProductPage({ params }: Params) {
 
               {/* CTA */}
               <div className="mt-8 hidden flex-wrap items-center gap-x-8 gap-y-3 lg:flex">
-                <Button href={wa} whatsapp>
+                <Button href={wa} whatsapp solid>
                   {isService ? "Book on WhatsApp" : "Message us on WhatsApp"}
                 </Button>
                 <Button href={mailLink(`${product.name} enquiry`)}>Email {site.email}</Button>
@@ -182,8 +182,8 @@ export default function ProductPage({ params }: Params) {
                       <Icon size={17} strokeWidth={1.75} aria-hidden />
                     </span>
                     <div>
-                      <p className="font-display text-[14.5px] font-bold text-teal-900">{title}</p>
-                      <p className="mt-0.5 text-[13.5px] leading-relaxed text-muted">{body}</p>
+                      <p className="font-display text-[14px] font-semibold text-teal-900">{title}</p>
+                      <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{body}</p>
                     </div>
                   </li>
                 ))}
@@ -197,7 +197,7 @@ export default function ProductPage({ params }: Params) {
                 </h2>
                 <dl className="mt-4 divide-y divide-stone border-y border-stone">
                   {specs(product).map(([k, v]) => (
-                    <div key={k} className="grid grid-cols-5 gap-4 py-3.5 text-[14.5px]">
+                    <div key={k} className="grid grid-cols-5 gap-4 py-3 text-[14px]">
                       <dt className="col-span-2 text-muted">{k}</dt>
                       <dd className="col-span-3 text-ink">{v}</dd>
                     </div>
@@ -212,7 +212,7 @@ export default function ProductPage({ params }: Params) {
         <section aria-labelledby="related-heading" className="mt-24 border-t border-stone py-16 sm:py-20">
           <Container>
             <div className="mb-10 flex items-end justify-between gap-6">
-              <h2 id="related-heading" className="text-[clamp(1.5rem,2.4vw,2rem)] tracking-[-0.02em]">
+              <h2 id="related-heading" className="text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.02em]">
                 You may also like
               </h2>
               <Button href={shopHref(product.category)}>View all {product.category}</Button>
@@ -237,7 +237,7 @@ export default function ProductPage({ params }: Params) {
               {product.price ?? (isService ? "Quoted for your space" : "Price on request")}
             </p>
           </div>
-          <Button href={wa} whatsapp className="shrink-0">
+          <Button href={wa} whatsapp solid className="shrink-0">
             WhatsApp us
           </Button>
         </div>

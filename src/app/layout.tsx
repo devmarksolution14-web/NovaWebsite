@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, DM_Sans, DM_Mono, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "./providers";
 import { Preloader } from "@/components/ui/Preloader";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
@@ -9,34 +9,85 @@ import { site } from "@/lib/content";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-// Brand typefaces: Montserrat leads (headlines, labels), DM Sans explains (body).
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+const montserrat = localFont({
+  src: [
+    {
+      path: "../fonts/montserrat/montserrat-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/montserrat/montserrat-600.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../fonts/montserrat/montserrat-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../fonts/montserrat/montserrat-800.woff2",
+      weight: "800",
+      style: "normal",
+    },
+  ],
   variable: "--font-display",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const dmSans = localFont({
+  src: [
+    {
+      path: "../fonts/dm-sans/dm-sans-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/dm-sans/dm-sans-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/dm-sans/dm-sans-600.woff2",
+      weight: "600",
+      style: "normal",
+    },
+  ],
   variable: "--font-sans",
   display: "swap",
 });
 
-// Small numbered navigation labels ("[01] COLLECTION"), same family as DM Sans.
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const dmMono = localFont({
+  src: [
+    {
+      path: "../fonts/dm-mono/dm-mono-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/dm-mono/dm-mono-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
   variable: "--font-mono",
   display: "swap",
 });
 
-// Editorial accent: italic second lines in large section headings only.
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const serif = localFont({
+  src: [
+    {
+      path: "../fonts/instrument-serif/instrument-serif-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/instrument-serif/instrument-serif-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
   variable: "--font-serif",
   display: "swap",
 });
@@ -112,11 +163,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${dmSans.variable} ${dmMono.variable} ${serif.variable}`}>
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${dmSans.variable} ${dmMono.variable} ${serif.variable}`}
+    >
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
         />
         <a
           href="#main"

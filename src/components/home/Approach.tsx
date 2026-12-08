@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { Media } from "@/components/ui/Media";
 import { Reveal } from "@/components/ui/Reveal";
+import { SwipeFocusRow } from "@/components/ui/SwipeFocusRow";
 import { Button } from "@/components/ui/Button";
 import { values } from "@/lib/content";
 import type { MediaKey } from "@/lib/media";
@@ -45,9 +46,10 @@ export function Approach() {
         </Reveal>
 
         {/* Below lg: compact cards in a swipe row. lg and up: the sticky stack. */}
-        <ol
+        <SwipeFocusRow
+          as="ol"
           aria-label="Our approach"
-          className="no-scrollbar -mx-[var(--gutter)] mt-12 flex snap-x snap-mandatory gap-7 overflow-x-auto px-[var(--gutter)] pb-2 [scroll-padding-inline:var(--gutter)] sm:gap-9 lg:mx-0 lg:mt-20 lg:block lg:snap-none lg:overflow-visible lg:px-0 lg:pb-0"
+          className="no-scrollbar -mx-[var(--gutter)] mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-2 [scroll-padding-inline:var(--gutter)] sm:gap-6 lg:mx-0 lg:mt-20 lg:block lg:snap-none lg:overflow-visible lg:px-0 lg:pb-0"
         >
           {values.map((v, i) => (
             <li
@@ -58,11 +60,11 @@ export function Approach() {
                 // stack scrolls away every row keeps its strip instead of being swallowed by the last.
                 ["--gap" as string]: `${(values.length - 1 - i) * STEP}px`,
               }}
-              className={`${BG} w-[78%] shrink-0 snap-start border-t border-ink/10 sm:w-[44%] lg:sticky lg:top-[var(--top)] lg:mb-[var(--gap)] lg:w-auto`}
+              className={`${BG} w-[80%] shrink-0 snap-center border-t border-ink/10 sm:w-[78%] lg:sticky lg:top-[var(--top)] lg:mb-[var(--gap)] lg:w-auto`}
             >
               <article className="grid grid-cols-1 gap-4 pt-5 lg:grid-cols-12 lg:gap-6 lg:py-8">
                 {/* Square crop so every row is the same height and the stack moves as one */}
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] lg:col-span-3 lg:aspect-square">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-box lg:col-span-3 lg:aspect-square">
                   <Media slot={slots[i]} cover sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 22vw" />
                 </div>
 
@@ -105,7 +107,7 @@ export function Approach() {
               </article>
             </li>
           ))}
-        </ol>
+        </SwipeFocusRow>
       </Container>
     </section>
   );

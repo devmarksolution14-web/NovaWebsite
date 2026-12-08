@@ -144,19 +144,19 @@ export function ContactForm() {
 
       <div id="cf-status" aria-live="polite" className="sm:col-span-2">
         {status === "sent" && (
-          <p className="flex items-start gap-3 border-l-2 border-teal-600 bg-teal-50 px-5 py-4 text-[14.5px] text-teal-900">
+          <p className="flex items-start gap-3 rounded-box border-l-2 border-teal-600 bg-teal-50 px-5 py-4 text-[14.5px] text-teal-900">
             <Check size={17} aria-hidden className="mt-0.5 shrink-0" />
             Thank you. Your message has been sent and our team will be in touch soon.
           </p>
         )}
         {status === "handed-off" && (
-          <p className="flex items-start gap-3 border-l-2 border-teal-600 bg-teal-50 px-5 py-4 text-[14.5px] text-teal-900">
+          <p className="flex items-start gap-3 rounded-box border-l-2 border-teal-600 bg-teal-50 px-5 py-4 text-[14.5px] text-teal-900">
             <WhatsAppIcon size={17} className="mt-0.5" />
             We’ve opened WhatsApp with your message. Press send there to reach our team.
           </p>
         )}
         {status === "error" && (
-          <p className="flex items-start gap-3 border-l-2 border-coral bg-white px-5 py-4 text-[14.5px] text-ink">
+          <p className="flex items-start gap-3 rounded-box border-l-2 border-coral bg-white px-5 py-4 text-[14.5px] text-ink">
             Sorry, your message couldn’t be sent. Please try again, or message us on WhatsApp.
           </p>
         )}

@@ -6,6 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { Button } from "@/components/ui/Button";
 import { ProductMedia } from "@/components/ui/ProductCard";
 import { Kicker } from "@/components/home/Kicker";
+import { SwipeFocusRow } from "@/components/ui/SwipeFocusRow";
 import { getProduct, productHref, type Product } from "@/lib/products";
 import { cn } from "@/lib/cn";
 
@@ -28,13 +29,13 @@ function Slide({ product, className }: { product: Product; className?: string })
       <Link
         href={productHref(product.slug)}
         aria-label={`View the ${product.name}`}
-        className="group block overflow-hidden lg:col-span-6"
+        className="group block overflow-hidden rounded-card lg:col-span-6"
       >
         <div className="transition-transform duration-[1100ms] ease-editorial group-hover:scale-[1.03]">
           <ProductMedia
             product={product}
             sizes="(max-width: 1024px) 85vw, 50vw"
-            className="aspect-[4/5] w-full lg:aspect-auto lg:h-[min(80svh,820px)]"
+            className="aspect-square w-full sm:aspect-[4/3] lg:aspect-auto lg:h-[min(80svh,820px)]"
           />
         </div>
       </Link>
@@ -62,6 +63,7 @@ function PinnedTrack({ items }: { items: Product[] }) {
     <section
       ref={sectionRef}
       id="featured"
+      data-nav-dark={DARK || undefined}
       aria-label="Featured pieces"
       style={{ height: `${n * 100}vh` }}
       className={cn("relative", t.section)}
@@ -84,14 +86,14 @@ function PinnedTrack({ items }: { items: Product[] }) {
 /** Small screens / reduced motion: a swipeable row that snaps to each piece. */
 function SwipeRow({ items }: { items: Product[] }) {
   return (
-    <section id="featured" aria-label="Featured pieces" className={cn("py-20 sm:py-24", t.section)}>
-      <ul className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
+    <section id="featured" data-nav-dark={DARK || undefined} aria-label="Featured pieces" className={cn("flex min-h-[100svh] flex-col justify-center pb-14 pt-24 sm:pb-16 sm:pt-28", t.section)}>
+      <SwipeFocusRow className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
         {items.map((p) => (
-          <li key={p.slug} className="w-[85vw] shrink-0 snap-center sm:w-[70vw]">
+          <li key={p.slug} className="w-[76vw] shrink-0 snap-center sm:w-[72vw]">
             <Slide product={p} />
           </li>
         ))}
-      </ul>
+      </SwipeFocusRow>
     </section>
   );
 }

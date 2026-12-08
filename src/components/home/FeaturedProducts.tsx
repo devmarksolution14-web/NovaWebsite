@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { SwipeFocusRow } from "@/components/ui/SwipeFocusRow";
 import { ProductMedia } from "@/components/ui/ProductCard";
 import { getProduct, productHref, type Product } from "@/lib/products";
 import { whatsappLink } from "@/lib/content";
@@ -27,7 +28,7 @@ export function FeaturedProducts() {
   const wa = whatsappLink("Hi Nova Decor, I'd like to know more about your selected pieces.");
 
   return (
-    <section aria-labelledby="pieces-heading" className={cn(t.section, "py-24 sm:py-28 lg:py-36")}>
+    <section aria-labelledby="pieces-heading" data-nav-dark={DARK || undefined} className={cn(t.section, "py-24 sm:py-28 lg:py-36")}>
       <Container>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="max-w-[760px]">
@@ -53,10 +54,10 @@ export function FeaturedProducts() {
 
         {/* Below lg: a full-bleed swipe row that snaps card by card, the next card peeking in.
             lg and up: the staggered three-column grid. */}
-        <ul
+        <SwipeFocusRow
           aria-label="Selected pieces"
           className={cn(
-            "no-scrollbar -mx-[var(--gutter)] mt-12 flex snap-x snap-mandatory gap-7 overflow-x-auto px-[var(--gutter)] pb-2 [scroll-padding-inline:var(--gutter)] sm:gap-9",
+            "no-scrollbar -mx-[var(--gutter)] mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-2 [scroll-padding-inline:var(--gutter)] sm:gap-6",
             "lg:mx-0 lg:mt-16 lg:grid lg:snap-none lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14 lg:overflow-visible lg:px-0 lg:pb-0",
           )}
         >
@@ -66,10 +67,10 @@ export function FeaturedProducts() {
               key={p.slug}
               delay={i * 0.08}
               swipe
-              className={cn("w-[80%] shrink-0 snap-start sm:w-[46%] lg:w-auto", offset[i])}
+              className={cn("w-[80%] shrink-0 snap-center sm:w-[78%] lg:w-auto", offset[i])}
             >
               <Link href={productHref(p.slug)} className="group block focus-visible:outline-offset-4">
-                <div className="overflow-hidden rounded-[20px]">
+                <div className="overflow-hidden rounded-card">
                   <div className="transition-transform duration-[1100ms] ease-editorial group-hover:scale-[1.04]">
                     <ProductMedia
                       product={p}
@@ -90,7 +91,7 @@ export function FeaturedProducts() {
               </Link>
             </Reveal>
           ))}
-        </ul>
+        </SwipeFocusRow>
 
         {wa && (
           <div className="mt-16 flex justify-end">

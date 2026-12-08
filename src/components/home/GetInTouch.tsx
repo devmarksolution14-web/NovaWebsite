@@ -28,7 +28,9 @@ export function GetInTouch() {
           </div>
         </Reveal>
         <Reveal className="order-1 lg:order-2 lg:col-span-7 lg:col-start-6">
-          <Media slot="contact" sizes="(max-width: 1024px) 100vw, 58vw" />
+          <div className="overflow-hidden rounded-card">
+            <Media slot="contact" sizes="(max-width: 1024px) 100vw, 58vw" />
+          </div>
         </Reveal>
       </Container>
     </section>

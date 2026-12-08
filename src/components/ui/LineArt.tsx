@@ -36,6 +36,7 @@ const custom = {
   Design: [312, 350],
   Craft: [410, 200],
   Comfort: [364, 280],
+  FlatPack: [320, 250],
 } as const;
 
 export type LineArtName = keyof typeof art | keyof typeof custom;

@@ -30,7 +30,7 @@ const SLOTS = (["intro", ...categories.map((c) => categorySlot[c])] as MediaKey[
   (s, i, all) => Boolean(images[s].src) && all.indexOf(s) === i,
 );
 
-const RADIUS = 24;
+const RADIUS = 20; // matches rounded-card
 
 /** Stacked photos; the active one is opaque. */
 function Stack({ active, scale }: { active: MediaKey; scale?: MotionValue<number> }) {
@@ -176,7 +176,7 @@ export function Intro() {
       >
         <div className="container-nova grid grid-cols-1 gap-12">
           <div>{textBlock}</div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] sm:aspect-[6/5]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-card sm:aspect-[6/5]">
             <Stack active={active} />
           </div>
         </div>
@@ -202,7 +202,7 @@ export function Intro() {
             {textBlock}
           </motion.div>
           {/* Measured target for the photo's starting frame */}
-          <div ref={boxRef} className="col-span-7 h-full max-h-[78svh] rounded-[24px]" aria-hidden />
+          <div ref={boxRef} className="col-span-7 h-full max-h-[78svh] rounded-card" aria-hidden />
         </div>
 
         {/* The photo: clipped to the box, then opened out to the full screen */}

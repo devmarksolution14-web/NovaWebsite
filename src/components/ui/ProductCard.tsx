@@ -9,13 +9,13 @@ import { cn } from "@/lib/cn";
 export function ProductMedia({ product, sizes, className }: { product: Product; sizes: string; className?: string }) {
   if (product.image)
     return (
-      <div className={cn("relative overflow-hidden bg-teal-50", className)}>
+      <div className={cn("relative overflow-hidden rounded-card bg-teal-50", className)}>
         <Image src={product.image} alt={product.name} fill sizes={sizes} className="object-cover" />
       </div>
     );
-  if (hasProductArt(product.slug)) return <ProductArt slug={product.slug} className={className} />;
+  if (hasProductArt(product.slug)) return <ProductArt slug={product.slug} className={cn("overflow-hidden rounded-card", className)} />;
   return (
-    <div className={cn("flex items-center justify-center bg-teal-50 text-teal-600/70", className)}>
+    <div className={cn("flex items-center justify-center rounded-card bg-teal-50 text-teal-600/70", className)}>
       <CollectionIcon name={categoryIcon[product.category]} size={72} />
     </div>
   );
@@ -33,7 +33,8 @@ export function ProductTile({
 }) {
   return (
     <Link href={productHref(product.slug)} className="group block focus-visible:outline-offset-4">
-      <div className="relative overflow-hidden">
+      {/* Subtle lift so each product reads as its own piece on the light page */}
+      <div className="relative overflow-hidden rounded-card shadow-[0_1px_2px_rgba(11,63,64,0.06),0_12px_28px_-16px_rgba(11,63,64,0.28)] transition-shadow duration-500 ease-editorial group-hover:shadow-[0_2px_4px_rgba(11,63,64,0.07),0_18px_36px_-16px_rgba(11,63,64,0.34)]">
         <div className="transition-transform duration-[900ms] ease-editorial group-hover:scale-[1.025]">
           <ProductMedia
             product={product}

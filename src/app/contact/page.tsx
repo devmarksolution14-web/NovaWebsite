@@ -73,7 +73,7 @@ export default function ContactPage() {
               </Reveal>
             </div>
             <Reveal delay={0.15} className="mt-14 lg:mt-20">
-              <div className="relative aspect-[4/3] sm:aspect-[21/9]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-card sm:aspect-[21/9]">
                 <Media slot="contactHero" cover priority sizes="(max-width: 1920px) 100vw, 1920px" className="[&_img]:object-[50%_60%]" />
               </div>
             </Reveal>
@@ -119,7 +119,7 @@ export default function ContactPage() {
             <Reveal delay={0.1} className="relative lg:col-span-7 lg:col-start-6">
               {/* A plant standing beside the form */}
               <LineArt name="Plant" className="absolute bottom-0 left-0 hidden h-40 -translate-x-[120%] xl:block" />
-              <div className="border border-stone bg-white p-6 sm:p-10 lg:p-14">
+              <div className="rounded-card border border-stone bg-white p-6 sm:p-10 lg:p-14">
                 <h2 className="text-[clamp(1.25rem,1.8vw,1.6rem)] tracking-[-0.02em]">Send us a message</h2>
                 <p className="mb-10 mt-3 text-[14.5px] text-muted">Fields marked * are required.</p>
                 <ContactForm />
@@ -167,13 +167,13 @@ export default function ContactPage() {
                   loading="lazy"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="aspect-[4/3] w-full border-0 grayscale-[30%]"
+                  className="aspect-[4/3] w-full rounded-card border-0 grayscale-[30%]"
                 />
               ) : (
                 <div
                   role="img"
                   aria-label="Map placeholder: the showroom location will appear here once it is confirmed"
-                  className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-teal-50"
+                  className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-card bg-teal-50"
                   style={{
                     backgroundImage:
                       "linear-gradient(rgba(17,117,119,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(17,117,119,0.08) 1px, transparent 1px)",

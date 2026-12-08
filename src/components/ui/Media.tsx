@@ -18,6 +18,7 @@ export function Media({
   priority = false,
   cover = false,
   zoom = false,
+  radius = "card",
 }: {
   slot: MediaKey;
   className?: string;
@@ -25,11 +26,19 @@ export function Media({
   priority?: boolean;
   cover?: boolean;
   zoom?: boolean;
+  /** Corner rounding (ignored with `cover`, where the parent clips): card 20px, box 14px. */
+  radius?: "card" | "box" | "none";
 }) {
   const m = images[slot];
   return (
     <div
-      className={cn("overflow-hidden bg-teal-50", cover ? "absolute inset-0" : "relative", className)}
+      className={cn(
+        "overflow-hidden bg-teal-50",
+        cover ? "absolute inset-0" : "relative",
+        !cover && radius === "card" && "rounded-card",
+        !cover && radius === "box" && "rounded-box",
+        className,
+      )}
       style={cover ? undefined : { aspectRatio: m.ratio }}
     >
       {m.src ? (
@@ -50,7 +59,7 @@ export function Media({
           aria-label={m.alt}
           className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center"
         >
-          <span aria-hidden className="absolute inset-3 border border-dashed border-teal-600/15" />
+          <span aria-hidden className="absolute inset-3 rounded-box border border-dashed border-teal-600/15" />
           <ImagePlus size={22} strokeWidth={1.5} aria-hidden className="text-teal-600/60" />
           <span className="max-w-[24ch] text-[12px] leading-snug text-teal-900/60">
             Add photo: {m.note.charAt(0).toLowerCase() + m.note.slice(1)}

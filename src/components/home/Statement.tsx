@@ -6,6 +6,7 @@ import { LineArt } from "@/components/ui/LineArt";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Media } from "@/components/ui/Media";
+import { SwipeFocusRow } from "@/components/ui/SwipeFocusRow";
 import { stats } from "@/lib/content";
 import type { MediaKey } from "@/lib/media";
 import { cn } from "@/lib/cn";
@@ -72,9 +73,9 @@ function Stat({ value, suffix = "", pad = 0, label, delay }: (typeof stats)[numb
       whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
       viewport={{ once: true, amount: 0.6 }}
       transition={{ duration: 0.9, ease: EASE, delay }}
-      className="border-l border-stone pl-6"
+      className="min-w-0 border-l border-stone pl-3 sm:pl-6"
     >
-      <p className="font-display text-[clamp(1.6rem,2.2vw,2rem)] font-medium leading-none tracking-[-0.03em] text-ink tabular-nums">
+      <p className="font-display text-[clamp(1.4rem,2.2vw,2rem)] font-medium leading-none tracking-[-0.03em] text-ink tabular-nums">
         <span className="sr-only">
           {String(value).padStart(pad, "0")}
           {suffix}
@@ -84,7 +85,7 @@ function Stat({ value, suffix = "", pad = 0, label, delay }: (typeof stats)[numb
           {suffix}
         </span>
       </p>
-      <p className="mt-2 text-[14px] text-muted">{label}</p>
+      <p className="mt-2 text-[12.5px] leading-snug text-muted sm:text-[14px]">{label}</p>
     </motion.div>
   );
 }
@@ -106,7 +107,7 @@ export function Statement() {
           <p id="story-label" className="label-dot font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">
             Who we are
           </p>
-          <LineArt name="Vases" className="mt-12 hidden h-20 lg:block" />
+          <LineArt name="FlatPack" className="mt-12 hidden h-28 lg:block" />
         </div>
 
         <div className="lg:col-span-9">
@@ -127,18 +128,41 @@ export function Statement() {
           </p>
         </div>
 
-        {/* Numbers: left column, level with the lower photos */}
-        <div className="order-last flex flex-wrap gap-x-10 gap-y-8 lg:order-none lg:col-span-3 lg:row-start-2 lg:mt-auto lg:flex-col lg:gap-y-10">
+        {/* Numbers: below lg a single row of three (label under each number);
+            lg: left column, level with the lower photos */}
+        <div className="order-last grid grid-cols-3 gap-x-3 sm:gap-x-8 lg:order-none lg:col-span-3 lg:row-start-2 lg:mt-auto lg:flex lg:flex-col lg:gap-y-10">
           {stats.map((s, i) => (
             <Stat key={s.label} {...s} delay={i * 0.12} />
           ))}
         </div>
 
         {/* Link + photos */}
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:col-span-9 lg:row-start-2 lg:mt-12 lg:grid-cols-6 lg:grid-rows-[repeat(3,auto)]">
+        <div className="grid min-w-0 grid-cols-3 gap-3 sm:grid-cols-4 lg:col-span-9 lg:row-start-2 lg:mt-12 lg:grid-cols-6 lg:grid-rows-[repeat(3,auto)]">
           <div className="col-span-3 flex items-start sm:col-span-4 lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:justify-center lg:pt-2">
             <Button href="/about">About Nova Decor</Button>
           </div>
+
+          {/* Below lg: the photos as a swipeable carousel */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.9, ease: EASE }}
+            className="col-span-3 mt-3 min-w-0 sm:col-span-4 lg:hidden"
+          >
+            <SwipeFocusRow
+              aria-label="Nova Decor photos"
+              className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-2 [contain:paint] [scroll-padding-inline:var(--gutter)] sm:gap-6"
+            >
+              {tiles.map((t) => (
+                <li key={t.slot} className="w-[80%] shrink-0 snap-center sm:w-[56%]">
+                  <Media slot={t.slot} sizes="(max-width: 640px) 85vw, 46vw" />
+                </li>
+              ))}
+            </SwipeFocusRow>
+          </motion.div>
+
+          {/* lg: the loose grid of small squares */}
           {tiles.map((t, i) => (
             <motion.div
               key={t.slot}
@@ -146,9 +170,9 @@ export function Statement() {
               whileInView={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 1, ease: EASE, delay: (i % 3) * 0.1 }}
-              className={cn("overflow-hidden", t.className)}
+              className={cn("hidden overflow-hidden rounded-box lg:block", t.className)}
             >
-              <Media slot={t.slot} sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 12vw" />
+              <Media slot={t.slot} radius="box" sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 12vw" />
             </motion.div>
           ))}
         </div>

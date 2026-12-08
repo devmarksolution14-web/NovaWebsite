@@ -1,18 +1,60 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Search } from "lucide-react";
 import { Media } from "@/components/ui/Media";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { shopHref } from "@/lib/products";
-import { site } from "@/lib/content";
+import { collections, site } from "@/lib/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const HERO_SOCIAL = site.social.filter(
   (s) => s.href && ["Instagram", "Facebook", "TikTok"].includes(s.label),
 );
+
+/** Categories the search hint types out, one after another (Nova Kitchen and Decor first). */
+const ORDER = ["kitchen", "decor", "sofa", "mirrors", "interiors"];
+const HINTS = ORDER.map((k) => collections.find((c) => c.key === k)?.name).filter((n): n is string => Boolean(n));
+
+/** Types each word, holds it, deletes it, then moves to the next. */
+function useTypewriter(words: string[], enabled: boolean) {
+  const [text, setText] = useState("");
+  useEffect(() => {
+    if (!enabled || !words.length) return;
+    let word = 0;
+    let len = 0;
+    let deleting = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const w = words[word];
+      if (!deleting) {
+        len += 1;
+        setText(w.slice(0, len));
+        if (len === w.length) {
+          deleting = true;
+          timer = setTimeout(tick, 1600); // hold the full word
+          return;
+        }
+        timer = setTimeout(tick, 85 + Math.random() * 40);
+      } else {
+        len -= 1;
+        setText(w.slice(0, len));
+        if (len === 0) {
+          deleting = false;
+          word = (word + 1) % words.length;
+          timer = setTimeout(tick, 380);
+          return;
+        }
+        timer = setTimeout(tick, 40);
+      }
+    };
+    timer = setTimeout(tick, 900);
+    return () => clearTimeout(timer);
+  }, [words, enabled]);
+  return text;
+}
 
 /**
  * Full-screen photograph behind a transparent header. Centred at the bottom:
@@ -21,6 +63,10 @@ const HERO_SOCIAL = site.social.filter(
 export function HomeHero() {
   const router = useRouter();
   const [q, setQ] = useState("");
+  const [focused, setFocused] = useState(false);
+  const reduce = useReducedMotion();
+  const animate = !reduce && !q && !focused;
+  const typed = useTypewriter(HINTS, animate);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,8 +139,13 @@ export function HomeHero() {
         transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
         className="absolute inset-x-0 bottom-0 flex flex-col items-center px-4 pb-10 text-center sm:pb-12"
       >
-        <h1 className="font-display text-[15px] font-semibold tracking-[0.01em] text-white sm:text-[17px]">
-          Premium furniture, made to move.
+        {/* Same two-line pairing as the section headings: display line + italic serif line.
+            Previous version: one line, font-display text-[15px] sm:text-[17px] font-semibold. */}
+        <h1 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] text-white">
+          Premium furniture,
+          <span className="block font-serif text-[1.15em] font-normal italic leading-[1.05] tracking-[-0.01em]">
+            made to move.
+          </span>
         </h1>
 
         <a
@@ -112,16 +163,28 @@ export function HomeHero() {
           <label htmlFor="hero-search" className="sr-only">
             Search furniture
           </label>
-          <div className="flex h-12 items-center bg-white/90 backdrop-blur focus-within:bg-white focus-within:ring-2 focus-within:ring-white/60">
+          <div className="relative flex h-12 items-center overflow-hidden rounded-box bg-white/90 backdrop-blur focus-within:bg-white focus-within:ring-2 focus-within:ring-white/60">
             <input
               id="hero-search"
               type="search"
               autoComplete="off"
-              placeholder="Search furniture"
+              placeholder={animate ? "" : "Search furniture"}
               value={q}
               onChange={(e) => setQ(e.target.value)}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
               className="h-full min-w-0 flex-1 bg-transparent px-5 text-center text-[14.5px] text-ink placeholder:text-ink/70 focus:outline-none"
             />
+            {animate && (
+              // Animated hint: "Search Nova Kitchen", "Search Nova Decor", ... (decorative only)
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 left-0 right-12 flex items-center justify-center px-5 text-[14.5px] text-ink/70"
+              >
+                Search&nbsp;<span className="text-ink">{typed}</span>
+                <span className="ml-0.5 inline-block h-[1.1em] w-px animate-caret bg-ink/70" />
+              </span>
+            )}
             <button
               type="submit"
               aria-label="Search"

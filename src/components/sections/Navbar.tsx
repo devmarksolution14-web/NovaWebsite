@@ -47,6 +47,8 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
   const router = useRouter();
   const [pastHero, setPastHero] = useState(!overlay);
   const [hidden, setHidden] = useState(false);
+  // Below lg: true while the floating bar sits over a dark section (marked data-nav-dark).
+  const [overDark, setOverDark] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
   const [group, setGroup] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -56,6 +58,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
   const shopRef = useRef<HTMLDivElement>(null);
   const shopTimer = useRef<ReturnType<typeof setTimeout>>();
   const pinned = useRef(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   const wa = whatsappLink("Hi Nova Decor, I'd like to know more about your furniture.");
 
@@ -82,14 +85,40 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
         const limit = (hero?.offsetHeight ?? window.innerHeight) - 64;
         setPastHero(y > limit);
       }
-      // Below lg: the floating bar stays put while scrolling and only slides away once the
-      // "Get in touch" section (or, on pages without one, the footer) reaches it.
-      if (!window.matchMedia("(min-width: 1024px)").matches) {
+      // The bar turns white while it sits over a dark (teal) section marked data-nav-dark.
+      const desktop = window.matchMedia("(min-width: 1024px)").matches;
+      const mid = desktop ? 30 : 44; // roughly the vertical centre of the bar
+      setOverDark(
+        Array.from(document.querySelectorAll("[data-nav-dark]")).some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top <= mid && r.bottom >= mid;
+        }),
+      );
+      // Below lg: the bar floats everywhere until the "Get in touch" section (or, on pages
+      // without one, the footer) reaches it. From there it is attached to that section's top
+      // edge and scrolls away with it; scrolling back up brings it down from the same spot
+      // until it locks into its floating position again. Scroll-linked, so no transition.
+      const header = headerRef.current;
+      if (!desktop) {
+        setHidden(false);
         const stop = document.getElementById("contact") ?? document.querySelector("footer");
-        const reached = !!stop && stop.getBoundingClientRect().top <= 120;
-        setHidden(!pinned.current && reached);
+        const top = stop ? stop.getBoundingClientRect().top : Infinity;
+        const push = pinned.current ? 0 : Math.max(-200, Math.min(0, top));
+        if (header) {
+          if (push < 0) {
+            header.style.transform = `translateY(${push}px)`;
+            header.style.transition = "background-color 700ms ease, border-color 700ms ease, color 700ms ease";
+          } else {
+            header.style.transform = "";
+            header.style.transition = "";
+          }
+        }
         lastY = y;
         return;
+      }
+      if (header) {
+        header.style.transform = "";
+        header.style.transition = "";
       }
       const delta = y - lastY;
       if (Math.abs(delta) < 6) return;
@@ -168,20 +197,34 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
   };
 
   const solid = pastHero || shopOpen || searchOpen;
+  // Below lg the bar turns white over the hero and over dark (teal) sections.
+  const mobileLight = !solid || overDark;
+  // lg and up: white only over dark sections (over the hero it stays transparent).
+  const desktopLight = solid && overDark;
+  const barOpen = !overlay || !pastHero;
   const q = query.trim();
   const results = q ? searchProducts(q) : [];
   const linkCls = "transition-opacity hover:opacity-70";
 
   return (
     <>
-      <header
+      <header ref={headerRef}
         className={cn(
-          "fixed z-50 transition-[transform,background-color,border-color,color] duration-500 ease-editorial",
+          "fixed z-50 will-change-transform",
+          // Below lg: snaps into place with a slight overshoot (magnet), leaves with a slow, soft slide.
+          // Colours always fade gently so the hero-to-teal switch is smooth.
+          hidden
+            ? "[transition:transform_1100ms_cubic-bezier(0.65,0,0.35,1),background-color_700ms_ease,border-color_700ms_ease,color_700ms_ease]"
+            : "[transition:transform_750ms_cubic-bezier(0.34,1.5,0.64,1),background-color_700ms_ease,border-color_700ms_ease,color_700ms_ease]",
+          // lg and up: unchanged.
+          "lg:[transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),background-color_500ms_cubic-bezier(0.22,1,0.36,1),border-color_500ms_cubic-bezier(0.22,1,0.36,1),color_500ms_cubic-bezier(0.22,1,0.36,1)]",
           // Below lg: a floating rounded bar with a gap all round, always solid so it reads over any content.
-          "inset-x-3 top-3 rounded-2xl border shadow-[0_10px_30px_-12px_rgba(11,63,64,0.45)] sm:inset-x-4",
+          "inset-x-3 top-3 rounded-box border shadow-[0_10px_30px_-12px_rgba(11,63,64,0.45)] sm:inset-x-4",
           // lg and up: full-width bar flush with the top (transparent over the hero, solid after it).
           "lg:inset-x-0 lg:top-0 lg:rounded-none lg:border-x-0 lg:border-t-0 lg:border-b lg:shadow-none",
-          solid
+          solid && overDark
+            ? "border-ink/10 bg-white text-teal-900"
+            : solid
             ? "border-white/10 bg-teal-900 text-white"
             : // Over the hero: white pill below lg; transparent with white type on desktop.
               "border-ink/10 bg-white text-teal-900 lg:border-transparent lg:bg-transparent lg:text-white",
@@ -191,7 +234,17 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
         onFocusCapture={() => setHidden(false)}
       >
         {showBar && (
-          <div className="relative flex h-8 items-center justify-center rounded-t-[15px] bg-teal-600 px-10 text-center text-[12px] text-white lg:rounded-none">
+          // On pages with a hero the banner shows only over the hero and folds away once past it.
+          <div
+            aria-hidden={!barOpen || undefined}
+            {...(!barOpen && ({ inert: "" } as object))}
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-500 ease-editorial",
+              barOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+            )}
+          >
+          <div className="overflow-hidden">
+          <div className="relative flex h-8 items-center justify-center rounded-t-[13px] bg-teal-600 px-10 text-center text-[12px] text-white lg:rounded-none">
             <p className="truncate">{site.announcement.text}</p>
             <button
               type="button"
@@ -201,6 +254,8 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
             >
               <X size={14} strokeWidth={1.6} aria-hidden />
             </button>
+          </div>
+          </div>
           </div>
         )}
         <div
@@ -212,8 +267,17 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
               the original dark version on the white mobile pill over the hero. */}
           <div className="flex items-center">
             <Link href="/" aria-label="Nova Decor home" onClick={closeAll} className="relative block">
-              <Wordmark onDark height={26} className={cn(!solid && "hidden lg:block")} />
-              {!solid && <Wordmark height={26} className="lg:hidden" />}
+              <Wordmark
+                onDark
+                height={26}
+                className={cn(mobileLight ? "hidden" : "block", desktopLight ? "lg:hidden" : "lg:block")}
+              />
+              {(mobileLight || desktopLight) && (
+                <Wordmark
+                  height={26}
+                  className={cn(mobileLight ? "block" : "hidden", desktopLight ? "lg:block" : "lg:hidden")}
+                />
+              )}
             </Link>
           </div>
 
@@ -346,7 +410,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: EASE }}
               data-lenis-prevent
-              className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-2xl border border-stone bg-paper text-teal-900 shadow-[0_10px_30px_-12px_rgba(11,63,64,0.35)] lg:mt-0 lg:max-h-[calc(100dvh-92px)] lg:rounded-none lg:border-x-0 lg:border-t-0 lg:shadow-none"
+              className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-box border border-stone bg-paper text-teal-900 shadow-[0_10px_30px_-12px_rgba(11,63,64,0.35)] lg:mt-0 lg:max-h-[calc(100dvh-92px)] lg:rounded-none lg:border-x-0 lg:border-t-0 lg:shadow-none"
             >
               <div className="container-nova pb-16 pt-10 sm:pt-14">
                 <form role="search" onSubmit={submitSearch} className="mx-auto max-w-[720px]">

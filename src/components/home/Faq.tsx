@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Plus } from "lucide-react";
+import { ChevronDown, Plus } from "lucide-react";
+import { useLenis } from "lenis/react";
 import { LineArt } from "@/components/ui/LineArt";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,6 +12,8 @@ import { cn } from "@/lib/cn";
 
 type Filter = "All" | FaqTopic;
 const EASE = [0.22, 1, 0.36, 1] as const;
+/** Below lg the list starts short; "See all" opens the rest. */
+const PREVIEW = 4;
 
 /**
  * FAQ: headline and topic filter on the left (sticky on large screens),
@@ -29,6 +32,51 @@ export function Faq() {
   ];
   const visible = filter === "All" ? faqs : faqs.filter((f) => f.topic === filter);
 
+  // Below lg: show a short preview with a "See all" button. Once the reader scrolls past the
+  // questions, the list folds back to the preview, keeping the page from jumping.
+  const lenis = useLenis();
+  const listRef = useRef<HTMLUListElement>(null);
+  const [compact, setCompact] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const fold = useRef<{ y: number; h: number } | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023.98px)");
+    const update = () => setCompact(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => setExpanded(false), [filter]);
+
+  useEffect(() => {
+    if (!compact || !expanded) return;
+    const onScroll = () => {
+      const list = listRef.current;
+      if (!list || list.getBoundingClientRect().bottom > 0) return;
+      fold.current = { y: window.scrollY, h: list.offsetHeight };
+      setExpanded(false);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [compact, expanded]);
+
+  // After folding above the viewport, pull the scroll position up by the height removed.
+  useLayoutEffect(() => {
+    const f = fold.current;
+    const list = listRef.current;
+    if (expanded || !f || !list) return;
+    fold.current = null;
+    const target = f.y - (f.h - list.offsetHeight);
+    if (Math.abs(window.scrollY - target) < 2) return; // browser scroll anchoring already did it
+    if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+    else window.scrollTo(0, target);
+  }, [expanded, lenis]);
+
+  const limited = compact && !expanded && visible.length > PREVIEW;
+  const shown = limited ? visible.slice(0, PREVIEW) : visible;
+
   const toggle = (q: string) =>
     setOpen((prev) => {
       const next = new Set(prev);
@@ -40,7 +88,7 @@ export function Faq() {
   return (
     <section id="faq" aria-labelledby={`${id}-title`} className="bg-white py-24 sm:py-28 lg:py-36">
       <Container className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-4">
+        <div className="min-w-0 lg:col-span-4">
           <div className="lg:sticky lg:top-[120px]">
             <Reveal>
               <p className="label-dot font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">Questions</p>
@@ -55,7 +103,38 @@ export function Faq() {
               </h2>
             </Reveal>
 
-            <ul aria-label="Question topics" className="mt-10 lg:mt-14 lg:max-w-[360px]">
+            {/* Below lg: topics as a swipeable row of pills */}
+            <ul
+              aria-label="Question topics"
+              className="no-scrollbar -mx-[var(--gutter)] mt-8 flex gap-2 overflow-x-auto px-[var(--gutter)] py-1 [contain:paint] lg:hidden"
+            >
+              {filters.map(({ label, count }) => {
+                const active = filter === label;
+                return (
+                  <li key={label} className="shrink-0">
+                    <button
+                      type="button"
+                      aria-pressed={active}
+                      aria-controls={`${id}-list`}
+                      onClick={() => setFilter(label)}
+                      className={cn(
+                        "flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-[13.5px] transition-colors duration-300",
+                        active ? "border-teal-900 bg-teal-900 text-white" : "border-stone text-muted hover:text-ink",
+                      )}
+                    >
+                      {active && <span aria-hidden className="h-[6px] w-[6px] rounded-full bg-coral" />}
+                      {label === "All" ? "All questions" : label}
+                      <small aria-hidden className={cn("text-[11.5px] tabular-nums", active ? "text-white/70" : "text-muted/80")}>
+                        {count}
+                      </small>
+                      <span className="sr-only">, {count} questions</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <ul aria-label="Question topics" className="mt-14 hidden max-w-[360px] lg:block">
               {filters.map(({ label, count }) => {
                 const active = filter === label;
                 return (
@@ -91,9 +170,10 @@ export function Faq() {
           </div>
         </div>
 
-        <motion.ul id={`${id}-list`} layout={!reduce} className="space-y-2 lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
+        <motion.ul ref={listRef} id={`${id}-list`} layout={!reduce} className="space-y-2">
           <AnimatePresence initial={false} mode="popLayout">
-            {visible.map((f) => {
+            {shown.map((f) => {
               const isOpen = open.has(f.q);
               const panelId = `${id}-${faqs.indexOf(f)}`;
               return (
@@ -104,7 +184,7 @@ export function Faq() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
-                  className="rounded-[6px] bg-paper"
+                  className="rounded-box bg-paper"
                 >
                   <h3>
                     <button
@@ -148,6 +228,25 @@ export function Faq() {
             })}
           </AnimatePresence>
         </motion.ul>
+
+        {compact && visible.length > PREVIEW && (
+          <button
+            type="button"
+            aria-controls={`${id}-list`}
+            aria-expanded={expanded}
+            onClick={() => setExpanded((e) => !e)}
+            className="mx-auto mt-6 flex items-center gap-2 rounded-full border border-stone px-5 py-2.5 text-[13.5px] text-ink transition-colors hover:border-ink"
+          >
+            {expanded ? "Show fewer" : `See all questions (${visible.length})`}
+            <ChevronDown
+              aria-hidden
+              size={16}
+              strokeWidth={1.5}
+              className={cn("transition-transform duration-500 ease-editorial", expanded && "rotate-180")}
+            />
+          </button>
+        )}
+        </div>
       </Container>
     </section>
   );

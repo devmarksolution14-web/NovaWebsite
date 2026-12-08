@@ -157,3 +157,38 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Swipe rows (below lg): keep focus on the card in view; neighbours blur softly. */
+.swipe-focus > * {
+  transition: filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 1023.98px) {
+  .swipe-focus > [data-dim] {
+    filter: blur(3px) opacity(0.55);
+  }
+}
+
+/* One rounding system for the whole site:
+   card = photos and large cards (20px), box = small images, inputs and boxes (14px). */
+@layer utilities {
+  .rounded-card {
+    border-radius: 20px;
+  }
+  .rounded-box {
+    border-radius: 14px;
+  }
+  /* Blinking cursor for the hero search typewriter */
+  .animate-caret {
+    animation: caret 1s steps(1) infinite;
+  }
+}
+@keyframes caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}

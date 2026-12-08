@@ -67,7 +67,7 @@ export default function AboutPage() {
                   </Button>
                 </Reveal>
                 <Reveal delay={0.2} className="hidden sm:block">
-                  <Media slot="aboutHeroSmall" sizes="200px" />
+                  <Media slot="aboutHeroSmall" radius="box" sizes="200px" />
                 </Reveal>
               </div>
             </div>
@@ -163,7 +163,7 @@ export default function AboutPage() {
               {lifestyle.map((l, i) => (
                 <Reveal as="li" key={l.slot} delay={(i % 2) * 0.08} className={l.className}>
                   <figure className="group">
-                    <div className="overflow-hidden">
+                    <div className="overflow-hidden rounded-card">
                       <Media slot={l.slot} zoom sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 55vw" />
                     </div>
                     <figcaption className="mt-4 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
@@ -177,7 +177,7 @@ export default function AboutPage() {
         </section>
 
         {/* 5. Brand statement */}
-        <section aria-label="Brand statement" className="relative overflow-hidden bg-teal-900 py-28 text-white sm:py-36 lg:py-44">
+        <section aria-label="Brand statement" data-nav-dark className="relative overflow-hidden bg-teal-900 py-28 text-white sm:py-36 lg:py-44">
           <Ring className="pointer-events-none absolute -right-24 top-1/2 h-[420px] w-[420px] -translate-y-1/2 border-white/10 sm:h-[560px] sm:w-[560px]" />
           <Ring className="pointer-events-none absolute -right-8 top-1/2 h-[220px] w-[220px] -translate-y-1/2 border-cyan/30 sm:h-[300px] sm:w-[300px]" />
           <Container className="relative">

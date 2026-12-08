@@ -222,7 +222,7 @@ export function ShopBrowser({
               </li>
             ) : (
               <li key={`editorial-${c.index}-${c.className}`} className={c.className}>
-                <div className="relative aspect-[5/4] overflow-hidden">
+                <div className="relative aspect-[5/4] overflow-hidden rounded-card">
                   <Image
                     src={editorials[c.index].src}
                     alt={editorials[c.index].alt}
@@ -236,7 +236,7 @@ export function ShopBrowser({
           )}
         </ul>
       ) : (
-        <div className="flex flex-col items-center border border-dashed border-stone px-6 py-16 text-center">
+        <div className="flex flex-col items-center rounded-card border border-dashed border-stone px-6 py-16 text-center">
           <SearchX size={28} strokeWidth={1.6} aria-hidden className="text-teal-600" />
           <h2 className="mt-4 text-[20px]">No pieces match your search</h2>
           <p className="mt-2 max-w-md text-[15px] leading-relaxed text-muted">

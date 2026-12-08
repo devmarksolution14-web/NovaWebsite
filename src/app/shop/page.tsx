@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { isCategory } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Shop the collection",
+  title: "Buy the best furniture in Nepal",
   description:
     "Browse Nova Decor kitchens, sofas, mirrors, decor and interior design services. Factory-made, flat-packed, easy to assemble and delivered across Nepal.",
   alternates: { canonical: "/shop" },

@@ -41,7 +41,7 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
-const title = "Nova Decor | Premium Furniture, Made to Move";
+const title = "Nova Decor | Best Furniture Brand in Nepal";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <!-- Nova Decor favicon: the logo's arched "n" + cyan "O" on Deep Teal -->
-  <rect width="64" height="64" rx="14" fill="#117577"/>
-  <!-- n: flat-topped arch, as in the logotype -->
-  <path d="M12.5 44 V26.5 Q12.5 21 18.5 21 H26 Q31.5 21 31.5 26.5 V44"
-        fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- O ring in the brand cyan -->
-  <circle cx="44.5" cy="32.5" r="9.7" fill="none" stroke="#21BCEA" stroke-width="3.6"/>
+<svg width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="500" height="500" fill="white"/>
+<mask id="stroke0_435_14" fill="white">
+<path d="M450.142 250.5C450.142 361.785 360.567 452 250.071 452C139.575 452 50 361.785 50 250.5C50 139.215 139.575 49 250.071 49C360.567 49 450.142 139.215 450.142 250.5Z"/>
+</mask>
+<ellipse cx="250.071" cy="250.5" rx="200.071" ry="201.5" stroke-width="68.5957" stroke="#2AB9E4" mask="url(#stroke0_435_14)"/>
 </svg>

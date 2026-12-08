@@ -155,7 +155,7 @@ export function Statement() {
               className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-2 [contain:paint] [scroll-padding-inline:var(--gutter)] sm:gap-6"
             >
               {tiles.map((t) => (
-                <li key={t.slot} className="w-[80%] shrink-0 snap-center sm:w-[56%]">
+                <li key={t.slot} className="w-[88%] shrink-0 snap-center sm:w-[64%]">
                   <Media slot={t.slot} sizes="(max-width: 640px) 85vw, 46vw" />
                 </li>
               ))}

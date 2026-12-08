@@ -67,7 +67,7 @@ export function FeaturedProducts() {
               key={p.slug}
               delay={i * 0.08}
               swipe
-              className={cn("w-[80%] shrink-0 snap-center sm:w-[78%] lg:w-auto", offset[i])}
+              className={cn("w-[88%] shrink-0 snap-center sm:w-[82%] lg:w-auto", offset[i])}
             >
               <Link href={productHref(p.slug)} className="group block focus-visible:outline-offset-4">
                 <div className="overflow-hidden rounded-card">

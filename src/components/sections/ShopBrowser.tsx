@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { LazyImage } from "@/components/ui/LazyImage";
 import { useRouter } from "next/navigation";
 import { ChevronDown, Search, SearchX, X } from "lucide-react";
 import { categories, searchProducts, shopHref, type CategoryFilter, type Product } from "@/lib/products";
@@ -12,9 +12,9 @@ import { cn } from "@/lib/cn";
 
 /** Lifestyle photographs placed between product rows in the full collection view. */
 const editorials = [
-  { src: "/images/nova/sofa-curved-beige-room.jpg", alt: "Curved sofa and cloud-shaped table in a calm, beige room" },
-  { src: "/images/nova/mirror-organic-sideboard.jpg", alt: "Organic gold-framed mirror above a walnut sideboard" },
-  { src: "/images/nova/living-set-styled.jpg", alt: "A styled living set with sofa, accent chair and arc lamp" },
+  { src: "/images/nova/sofa-curved-beige-room.webp", alt: "Curved sofa and cloud-shaped table in a calm, beige room" },
+  { src: "/images/nova/mirror-organic-sideboard.webp", alt: "Organic gold-framed mirror above a walnut sideboard" },
+  { src: "/images/nova/living-set-styled.webp", alt: "A styled living set with sofa, accent chair and arc lamp" },
 ];
 
 const ALL_INTRO =
@@ -223,7 +223,7 @@ export function ShopBrowser({
             ) : (
               <li key={`editorial-${c.index}-${c.className}`} className={c.className}>
                 <div className="relative aspect-[5/4] overflow-hidden rounded-card">
-                  <Image
+                  <LazyImage
                     src={editorials[c.index].src}
                     alt={editorials[c.index].alt}
                     fill

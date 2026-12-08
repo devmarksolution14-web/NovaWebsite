@@ -60,7 +60,7 @@ export function Approach() {
                 // stack scrolls away every row keeps its strip instead of being swallowed by the last.
                 ["--gap" as string]: `${(values.length - 1 - i) * STEP}px`,
               }}
-              className={`${BG} w-[80%] shrink-0 snap-center border-t border-ink/10 sm:w-[78%] lg:sticky lg:top-[var(--top)] lg:mb-[var(--gap)] lg:w-auto`}
+              className={`${BG} w-[88%] shrink-0 snap-center border-t border-ink/10 sm:w-[82%] lg:sticky lg:top-[var(--top)] lg:mb-[var(--gap)] lg:w-auto`}
             >
               <article className="grid grid-cols-1 gap-4 pt-5 lg:grid-cols-12 lg:gap-6 lg:py-8">
                 {/* Square crop so every row is the same height and the stack moves as one */}

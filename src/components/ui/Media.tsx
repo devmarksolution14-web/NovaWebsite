@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LazyImage } from "@/components/ui/LazyImage";
 import { ImagePlus } from "lucide-react";
 import { images, type MediaKey } from "@/lib/media";
 import { cn } from "@/lib/cn";
@@ -42,17 +42,14 @@ export function Media({
       style={cover ? undefined : { aspectRatio: m.ratio }}
     >
       {m.src ? (
-        <Image
-          src={m.src}
-          alt={m.alt}
-          fill
-          sizes={sizes}
-          priority={priority}
+        <div
           className={cn(
-            "object-cover",
+            "absolute inset-0",
             zoom && "transition-transform duration-[1200ms] ease-editorial group-hover:scale-[1.04]",
           )}
-        />
+        >
+          <LazyImage src={m.src} alt={m.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        </div>
       ) : (
         <div
           role="img"

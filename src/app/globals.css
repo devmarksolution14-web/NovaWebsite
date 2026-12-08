@@ -162,6 +162,15 @@
 .swipe-focus > * {
   transition: filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* After a loop jump the focused card swaps to its twin: no blur fade for that swap. */
+.swipe-focus[data-jump] > * {
+  transition: none;
+}
+@media (min-width: 1024px) {
+  .swipe-focus > [data-clone] {
+    display: none;
+  }
+}
 @media (max-width: 1023.98px) {
   .swipe-focus > [data-dim] {
     filter: blur(3px) opacity(0.55);

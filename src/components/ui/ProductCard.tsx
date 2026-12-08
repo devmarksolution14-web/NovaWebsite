@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LazyImage } from "@/components/ui/LazyImage";
 import Link from "next/link";
 import { categoryIcon, productHref, type Product } from "@/lib/products";
 import { CollectionIcon } from "@/components/ui/CollectionIcon";
@@ -10,7 +10,7 @@ export function ProductMedia({ product, sizes, className }: { product: Product; 
   if (product.image)
     return (
       <div className={cn("relative overflow-hidden rounded-card bg-teal-50", className)}>
-        <Image src={product.image} alt={product.name} fill sizes={sizes} className="object-cover" />
+        <LazyImage src={product.image} alt={product.name} fill sizes={sizes} className="object-cover" />
       </div>
     );
   if (hasProductArt(product.slug)) return <ProductArt slug={product.slug} className={cn("overflow-hidden rounded-card", className)} />;

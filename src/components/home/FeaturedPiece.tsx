@@ -89,7 +89,7 @@ function SwipeRow({ items }: { items: Product[] }) {
     <section id="featured" data-nav-dark={DARK || undefined} aria-label="Featured pieces" className={cn("flex min-h-[100svh] flex-col justify-center pb-14 pt-24 sm:pb-16 sm:pt-28", t.section)}>
       <SwipeFocusRow className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
         {items.map((p) => (
-          <li key={p.slug} className="w-[76vw] shrink-0 snap-center sm:w-[72vw]">
+          <li key={p.slug} className="w-[84vw] shrink-0 snap-center sm:w-[78vw]">
             <Slide product={p} />
           </li>
         ))}

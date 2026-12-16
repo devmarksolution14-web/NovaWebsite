@@ -7,7 +7,8 @@ import { Media } from "@/components/ui/Media";
 import { Reveal } from "@/components/ui/Reveal";
 import { Kicker } from "@/components/home/Kicker";
 import { LineArt, type LineArtName } from "@/components/ui/LineArt";
-import { site } from "@/lib/content";
+import { nepaliSlogans, site } from "@/lib/content";
+import { PatternBand } from "@/components/ui/Pattern";
 import type { MediaKey } from "@/lib/media";
 
 export const metadata: Metadata = {
@@ -180,10 +181,16 @@ export default function AboutPage() {
         <section aria-label="Brand statement" data-nav-dark className="relative overflow-hidden bg-teal-900 py-28 text-white sm:py-36 lg:py-44">
           <Ring className="pointer-events-none absolute -right-24 top-1/2 h-[420px] w-[420px] -translate-y-1/2 border-white/10 sm:h-[560px] sm:w-[560px]" />
           <Ring className="pointer-events-none absolute -right-8 top-1/2 h-[220px] w-[220px] -translate-y-1/2 border-cyan/30 sm:h-[300px] sm:w-[300px]" />
+          {/* Diamond Chain weave as the section's top and bottom trims */}
+          <PatternBand pattern="diamond" className="absolute inset-x-0 top-0 h-6 lg:h-8" />
+          <PatternBand pattern="diamond" className="absolute inset-x-0 bottom-0 h-6 lg:h-8" />
           <Container className="relative">
             <Reveal>
               <p className="eyebrow text-[10.5px] text-white/70">{site.signOff}</p>
-              <p className="mt-8 max-w-[18ch] font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]">
+              <p lang="ne" className="font-nepali mt-8 text-[clamp(1.25rem,2vw,1.6rem)] text-white/85">
+                {nepaliSlogans.ownStyle.ne}
+              </p>
+              <p className="mt-3 max-w-[18ch] font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]">
                 Your space. Your style. Our inspiration.
               </p>
             </Reveal>

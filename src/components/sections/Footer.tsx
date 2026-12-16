@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { site, collections, mailLink } from "@/lib/content";
+import { site, collections, mailLink, nepaliSlogans } from "@/lib/content";
+import { PatternBand } from "@/components/ui/Pattern";
 import { Container } from "@/components/ui/Container";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { SocialIcon } from "@/components/ui/SocialIcon";
@@ -10,6 +11,8 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-teal-deep pt-20 text-paper">
+      {/* Diamond Chain weave as the footer's top trim */}
+      <PatternBand pattern="diamond" className="absolute inset-x-0 top-0 h-6 lg:h-8" />
       <Container>
         {/* Top: brand + columns */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-b border-paper/15 pb-16 md:grid-cols-12">
@@ -50,6 +53,12 @@ export function Footer() {
             <p className="eyebrow text-paper/75">Stay in touch</p>
             <p className="mb-5 mt-3 font-display text-2xl font-semibold leading-snug text-paper">
               {site.signOff}.
+            </p>
+            <p className="-mt-2 mb-5 text-[14px] text-paper/75">
+              <span lang="ne" className="font-nepali text-[16px] text-paper/90">
+                {nepaliSlogans.qualityPrice.ne}
+              </span>
+              <span className="ml-2">{nepaliSlogans.qualityPrice.en}</span>
             </p>
             <p className="max-w-sm text-[13.5px] leading-relaxed text-paper/75">
               Follow the Nova family for new pieces, styling ideas and

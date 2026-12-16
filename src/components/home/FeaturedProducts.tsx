@@ -32,7 +32,7 @@ export function FeaturedProducts() {
       <Container>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="max-w-[760px]">
-            <p className={cn("label-dot font-mono text-[12.5px] uppercase tracking-[0.06em]", t.ink)}>Selected pieces</p>
+            <p className={cn("font-mono text-[12.5px] uppercase tracking-[0.06em]", t.ink)}>Selected pieces</p>
             <h2
               id="pieces-heading"
               className={cn("mt-6 font-display text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.02em]", t.ink)}

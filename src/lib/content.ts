@@ -349,3 +349,19 @@ export const stats: { value: number; suffix?: string; pad?: number; label: strin
   { value: 1, pad: 2, label: "Brand for the whole home" },
 ];
 
+
+/**
+ * Approved Nepali brand slogans with their English lines. Keep the wording
+ * exactly as approved; `ne` is shown with lang="ne".
+ */
+export const nepaliSlogans = {
+  /** Made to Move */
+  madeToMove: { ne: "सजाउन सुन्दर, सार्न सजिलो।", en: "Beautiful decoration, easy to move." },
+  /** Flat-pack and assembly */
+  flatPack: { ne: "बक्समा आउँछ, घर सजाउँछ।", en: "It arrives in a box and dresses up your home." },
+  /** Style and quality */
+  ownStyle: { ne: "आफ्नै घर, आफ्नै शैली।", en: "Your own home, your own style." },
+  easyLife: { ne: "सुन्दर घर, सजिलो जीवन।", en: "A beautiful home, an easy life." },
+  /** Moving and branding */
+  qualityPrice: { ne: "उच्च गुणस्तर, उचित मूल्य।", en: "High quality, fair price." },
+} as const;

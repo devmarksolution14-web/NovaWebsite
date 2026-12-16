@@ -29,7 +29,7 @@ export function Approach() {
       <Container>
         <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="label-dot font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">Our approach</p>
+            <p className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">Our approach</p>
             <h2
               id="approach-heading"
               className="mt-6 font-display text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.02em] text-ink"

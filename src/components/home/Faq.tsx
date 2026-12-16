@@ -91,7 +91,7 @@ export function Faq() {
         <div className="min-w-0 lg:col-span-4">
           <div className="lg:sticky lg:top-[120px]">
             <Reveal>
-              <p className="label-dot font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">Questions</p>
+              <p className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">Questions</p>
               <h2
                 id={`${id}-title`}
                 className="mt-6 font-display text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.02em] text-ink"

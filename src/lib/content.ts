@@ -114,11 +114,22 @@ export const whatsappLink = (message?: string) =>
     ? `https://wa.me/${site.whatsapp}${message ? `?text=${encodeURIComponent(message)}` : ""}`
     : "";
 
-/** WhatsApp link with a prefilled enquiry about one product. */
-export const waLink = (productName: string, pageUrl?: string) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    `Hi Nova Decor, I'm interested in the "${productName}".${pageUrl ? ` (${pageUrl})` : ""} Could you share more details, price and delivery?`,
+/**
+ * WhatsApp link with a prefilled enquiry about one product, including the
+ * chosen size/finish and its listed price when a variant is given.
+ */
+export const waLink = (
+  product: { name: string },
+  variant?: { size?: string; finish?: string; price: number },
+  pageUrl?: string,
+) => {
+  const option = variant ? [variant.size ? `${variant.size} ft` : "", variant.finish ?? ""].filter(Boolean).join(", ") : "";
+  const price = variant ? `Rs. ${Math.round(variant.price).toLocaleString("en-IN")}` : "";
+  const piece = `"${product.name}"${option ? ` (${option})` : ""}${price ? `, listed at ${price}` : ""}`;
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+    `Hi Nova Decor, I'm interested in the ${piece}.${pageUrl ? ` ${pageUrl}` : ""} Could you confirm availability and delivery to my city?`,
   )}`;
+};
 
 export const mailLink = (subject?: string) =>
   `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;

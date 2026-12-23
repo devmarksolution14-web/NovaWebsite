@@ -4,11 +4,16 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SwipeFocusRow } from "@/components/ui/SwipeFocusRow";
 import { ProductMedia } from "@/components/ui/ProductCard";
-import { getProduct, productHref, type Product } from "@/lib/products";
+import { getPicks, groupName, groupPriceLabel, groupSizeLabel, primaryCategory, productHref } from "@/lib/products";
 import { whatsappLink } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
-const PICKS = ["three-seater-sofa", "modular-base-cabinet", "fluted-sideboard"];
+/** Pieces with real product photos: [product slug, size/design key]. Not repeated in Featured. */
+const PICKS: [string, string][] = [
+  ["full-cushion-bed", "6x6-5"],
+  ["dressing-table-revolving", "2-6x6"],
+  ["tv-stand", "6x2"],
+];
 
 /**
  * TRIAL: dark brand-teal background (Teal 900, as the navbar). Set to `false`
@@ -24,7 +29,7 @@ const offset = ["", "lg:mt-20", "lg:mt-8"];
 
 /** Three selected pieces as large, staggered photographs under an editorial headline. */
 export function FeaturedProducts() {
-  const items = PICKS.map(getProduct).filter((p): p is Product => Boolean(p));
+  const items = getPicks(PICKS);
   const wa = whatsappLink("Hi Nova Decor, I'd like to know more about your selected pieces.");
 
   return (
@@ -43,8 +48,8 @@ export function FeaturedProducts() {
               </span>
             </h2>
             <p className={cn("mt-7 max-w-[48ch] text-[15.5px] leading-[1.7]", t.muted)}>
-              A few favourites from across the collections: a curved sofa for the living room, a
-              modular kitchen base and a fluted sideboard for the dining space.
+              A few favourites from across the collections: a cushioned bed, a revolving dressing
+              table and a TV stand, each made in our factory and flat-packed.
             </p>
           </Reveal>
           <Reveal delay={0.1} className="shrink-0 lg:pb-3">
@@ -61,33 +66,37 @@ export function FeaturedProducts() {
             "lg:mx-0 lg:mt-16 lg:grid lg:snap-none lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14 lg:overflow-visible lg:px-0 lg:pb-0",
           )}
         >
-          {items.map((p, i) => (
+          {items.map(({ product: p, group }, i) => (
             <Reveal
               as="li"
-              key={p.slug}
+              key={`${p.slug}:${group.key}`}
               delay={i * 0.08}
               swipe
               className={cn("w-[88%] shrink-0 snap-center sm:w-[82%] lg:w-auto", offset[i])}
             >
-              <Link href={productHref(p.slug)} className="group block focus-visible:outline-offset-4">
+              <Link href={productHref(p.slug, group.key)} className="group block focus-visible:outline-offset-4">
                 <div className="overflow-hidden rounded-card">
                   <div className="transition-transform duration-[1100ms] ease-editorial group-hover:scale-[1.04]">
                     <ProductMedia
                       product={p}
+                      src={group.variants[0].image}
+                      hoverSrc={group.variants[0].hoverImage}
+                      alt={`${groupName(p, group)}, ${groupSizeLabel(group)}`}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="aspect-[5/4] w-full"
+                      className="aspect-[4/5] w-full"
                     />
                   </div>
                 </div>
                 <span className={cn("mt-5 inline-flex rounded-full border px-2.5 py-0.5 text-[10.5px] uppercase tracking-[0.06em]", t.pill)}>
-                  {p.category}
+                  {primaryCategory(p)}
                 </span>
                 <div className="mt-2.5 flex items-baseline justify-between gap-4">
                   <h3 className={cn("font-display text-[15px] font-semibold tracking-[-0.01em] transition-colors", t.ink, t.hover)}>
-                    {p.name}
+                    {groupName(p, group)}
                   </h3>
-                  {p.price && <p className={cn("shrink-0 text-[13.5px]", t.muted)}>{p.price}</p>}
+                  <p className={cn("shrink-0 text-[13.5px]", t.muted)}>{groupPriceLabel(p, group)}</p>
                 </div>
+                <p className={cn("mt-1 text-[13px]", t.muted)}>{groupSizeLabel(group)}</p>
               </Link>
             </Reveal>
           ))}

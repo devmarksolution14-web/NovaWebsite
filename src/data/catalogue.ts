@@ -97,12 +97,12 @@ export const catalogue: Product[] = [
       { size: "6 × 6.5", price: 70200, image: PH.wardrobe }, // TODO: real photo → /images/products/daraj-wardrobe/6x6-5.jpg
       { size: "5 × 6.5", price: 53625, ...photos("Daraj 5by6.5ft", "img1.webp") },
       { size: "4.8 × 8", price: 79200, image: PH.wardrobe }, // TODO: real photo → /images/products/daraj-wardrobe/4-8x8.jpg
-      { size: "4.5 × 8", price: 76788, image: PH.wardrobe }, // TODO: real photo → /images/products/daraj-wardrobe/4-5x8.jpg
+      { size: "4.5 × 8", price: 76788, ...photos("Daraj 4.5by8ft", "img.webp", ["img2.webp"]) },
       { size: "4 × 6.5", price: 42900, image: PH.wardrobe }, // TODO: real photo → /images/products/daraj-wardrobe/4x6-5.jpg
       // VERIFY: the sheet appears to print the Acrylic daraj as 3 × 6.5, not 4 × 6.5.
       { size: "4 × 6.5", finish: "Acrylic", price: 50325, image: PH.wardrobe }, // TODO: real photo → /images/products/daraj-wardrobe/4x6-5-acrylic.jpg
       { size: "3 × 6.6", price: 35640, image: PH.wardrobe }, // TODO: real photo → /images/products/daraj-wardrobe/3x6-6.jpg
-      { size: "3 × 6.5", price: 35100, image: PH.wardrobe }, // TODO: real photo → /images/products/daraj-wardrobe/3x6-5.jpg
+      { size: "3 × 6.5", price: 35100, ...photos("Daraj 3by6.5ft", "img.webp", ["img2.webp"]) },
       { size: "2.6 × 6.6", price: 30888, image: PH.wardrobe }, // TODO: real photo → /images/products/daraj-wardrobe/2-6x6-6.jpg
     ],
   ),
@@ -267,7 +267,7 @@ export const catalogue: Product[] = [
     ["Mirror", "Decors"],
     "Table",
     "A tall dressing unit with a sliding mirror that hides neat storage behind it. Factory-made and flat-packed.",
-    [{ size: "2.5 × 6", price: 27000, image: PH.dressingAlt }], // TODO: real photo → /images/products/dressing-sliding/2-5x6.jpg
+    [{ size: "2.5 × 6", price: 27000, ...photos("Dressing Sliding", "img.webp", ["img2.webp"]) }],
   ),
   product(
     "Dressing Table (Sliding)",
@@ -294,7 +294,7 @@ export const catalogue: Product[] = [
     ["Mirror", "Decors"],
     "Table",
     "A slim, tall dressing table with a full-length mirror that fits neatly into a corner. Factory-made and flat-packed.",
-    [{ size: "1.5 × 6", price: 12450, image: PH.dressing }], // TODO: real photo → /images/products/dressing-table-new/1-5x6.jpg
+    [{ size: "1.5 × 6", price: 12450, ...photos("DressingTable 1.5by6ft", "img.webp", ["img2.webp"]) }],
   ),
 
   // ── Kitchen ──────────────────────────────────────────────────────────────

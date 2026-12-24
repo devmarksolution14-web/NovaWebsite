@@ -155,6 +155,30 @@ export type Product = {
 
 export const primaryCategory = (p: Product) => p.categories[0];
 
+/** Last-resort image when a product's photo file is missing. */
+export const DEFAULT_IMAGE = "/images/Categories/DefaultImage.webp";
+
+/**
+ * Dummy photo for a catalogue product that has no photos of its own yet,
+ * picked by its Decors type. Files live in /public/images/.
+ */
+const DUMMY = {
+  daraj: "/images/darajdummy.png",
+  table: "/images/tabledummy.png",
+  bed: "/images/beddummy.png",
+  rack: "/images/rackdummy.png",
+};
+const dummyFor: Record<DecorGroup, string> = {
+  Daraj: DUMMY.daraj,
+  Table: DUMMY.table, // tea, office, study, dressing tables, TV units
+  Bed: DUMMY.bed,
+  Others: DUMMY.table, // seating, pirka, mandir
+  Rack: DUMMY.rack, // shoe racks, rack
+  Storage: DUMMY.rack, // chest drawers, boxes, kitchen showcases
+  Stands: DUMMY.rack, // plant and book stands
+};
+export const placeholderImage = (p: Product) => dummyFor[decorGroup(p)];
+
 export function priceFrom(p: Product) {
   return Math.min(...p.variants.map((v) => v.price));
 }
@@ -538,7 +562,19 @@ const samples: Product[] = [
 ];
 
 /** Real catalogue first, then the sample range. */
-export const products: Product[] = [...catalogue, ...samples];
+/** True for a product's own photo in /images/Products/<folder>/. */
+const isOwnPhoto = (src: string) => src.startsWith("/images/Products/");
+
+/** Catalogue sizes without their own photos show the dummy for their type. */
+function withPlaceholders(p: Product): Product {
+  const stand = placeholderImage(p);
+  const variants = p.variants.map((v) =>
+    isOwnPhoto(v.image) ? v : { ...v, image: stand, hoverImage: undefined, images: undefined },
+  );
+  return { ...p, variants, image: isOwnPhoto(p.image) ? p.image : stand };
+}
+
+export const products: Product[] = [...catalogue.map(withPlaceholders), ...samples];
 
 /** Decors buckets that actually have products, in canonical order (for the filter). */
 export const usedDecorGroups: DecorGroup[] = decorGroups.filter((g) =>

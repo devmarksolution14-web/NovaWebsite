@@ -1,6 +1,7 @@
 import { LazyImage } from "@/components/ui/LazyImage";
 import Link from "next/link";
 import {
+  DEFAULT_IMAGE,
   categoryIcon,
   groupName,
   groupPriceLabel,
@@ -39,7 +40,7 @@ export function ProductMedia({
   if (image)
     return (
       <div className={cn("relative overflow-hidden rounded-card bg-teal-50", className)}>
-        <LazyImage src={image} alt={alt ?? product.name} fill sizes={sizes} priority={priority} className="object-cover" />
+        <LazyImage src={image} fallbackSrc={DEFAULT_IMAGE} alt={alt ?? product.name} fill sizes={sizes} priority={priority} className="object-cover" />
         {hoverSrc && (
           <div
             aria-hidden
@@ -97,7 +98,7 @@ export function ProductTile({
         {/* Subtle lift so each product reads as its own piece on the light page */}
         <div className="relative overflow-hidden rounded-card shadow-[0_1px_2px_rgba(11,63,64,0.06),0_12px_28px_-16px_rgba(11,63,64,0.28)] transition-shadow duration-500 ease-editorial group-hover:shadow-[0_2px_4px_rgba(11,63,64,0.07),0_18px_36px_-16px_rgba(11,63,64,0.34)]">
           <div className="transition-transform duration-[900ms] ease-editorial group-hover:scale-[1.025]">
-            <ProductMedia product={product} src={image} hoverSrc={hoverImage} alt={fullName} sizes={sizes} className="aspect-[4/5] w-full" />
+            <ProductMedia product={product} src={image} hoverSrc={hoverImage} alt={fullName} sizes={sizes} className="aspect-[20/13] w-full" />
           </div>
         </div>
         {showCategory && (

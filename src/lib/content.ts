@@ -114,11 +114,22 @@ export const whatsappLink = (message?: string) =>
     ? `https://wa.me/${site.whatsapp}${message ? `?text=${encodeURIComponent(message)}` : ""}`
     : "";
 
-/** WhatsApp link with a prefilled enquiry about one product. */
-export const waLink = (productName: string, pageUrl?: string) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    `Hi Nova Decor, I'm interested in the "${productName}".${pageUrl ? ` (${pageUrl})` : ""} Could you share more details, price and delivery?`,
+/**
+ * WhatsApp link with a prefilled enquiry about one product, including the
+ * chosen size/finish and its listed price when a variant is given.
+ */
+export const waLink = (
+  product: { name: string },
+  variant?: { size?: string; finish?: string; price: number },
+  pageUrl?: string,
+) => {
+  const option = variant ? [variant.size ? `${variant.size} ft` : "", variant.finish ?? ""].filter(Boolean).join(", ") : "";
+  const price = variant ? `Rs. ${Math.round(variant.price).toLocaleString("en-IN")}` : "";
+  const piece = `"${product.name}"${option ? ` (${option})` : ""}${price ? `, listed at ${price}` : ""}`;
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+    `Hi Nova Decor, I'm interested in the ${piece}.${pageUrl ? ` ${pageUrl}` : ""} Could you confirm availability and delivery to my city?`,
   )}`;
+};
 
 export const mailLink = (subject?: string) =>
   `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
@@ -349,3 +360,19 @@ export const stats: { value: number; suffix?: string; pad?: number; label: strin
   { value: 1, pad: 2, label: "Brand for the whole home" },
 ];
 
+
+/**
+ * Approved Nepali brand slogans with their English lines. Keep the wording
+ * exactly as approved; `ne` is shown with lang="ne".
+ */
+export const nepaliSlogans = {
+  /** Made to Move */
+  madeToMove: { ne: "सजाउन सुन्दर, सार्न सजिलो।", en: "Beautiful decoration, easy to move." },
+  /** Flat-pack and assembly */
+  flatPack: { ne: "बक्समा आउँछ, घर सजाउँछ।", en: "It arrives in a box and dresses up your home." },
+  /** Style and quality */
+  ownStyle: { ne: "आफ्नै घर, आफ्नै शैली।", en: "Your own home, your own style." },
+  easyLife: { ne: "सुन्दर घर, सजिलो जीवन।", en: "A beautiful home, an easy life." },
+  /** Moving and branding */
+  qualityPrice: { ne: "उच्च गुणस्तर, उचित मूल्य।", en: "High quality, fair price." },
+} as const;

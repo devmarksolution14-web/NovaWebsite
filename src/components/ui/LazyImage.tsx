@@ -9,9 +9,19 @@ import { cn } from "@/lib/cn";
  * once its file has arrived, instead of painting in line by line. Images
  * marked `priority` (above the fold) load at once and skip the fade.
  */
-export function LazyImage({ className, priority, onLoad, ...props }: ImageProps) {
+export function LazyImage({
+  className,
+  priority,
+  onLoad,
+  onError,
+  src,
+  fallbackSrc,
+  ...props
+}: ImageProps & { /** Shown instead if `src` fails to load (e.g. the file isn't there yet). */ fallbackSrc?: string }) {
   const ref = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(Boolean(priority));
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [src]);
 
   // A cached image can finish before React hydrates and never fire onLoad.
   useEffect(() => {
@@ -23,6 +33,11 @@ export function LazyImage({ className, priority, onLoad, ...props }: ImageProps)
     <Image
       ref={ref}
       {...props}
+      src={failed && fallbackSrc ? fallbackSrc : src}
+      onError={(e) => {
+        if (fallbackSrc && !failed) setFailed(true);
+        onError?.(e);
+      }}
       priority={priority}
       loading={priority ? undefined : "lazy"}
       decoding="async"

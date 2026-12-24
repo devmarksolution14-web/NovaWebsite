@@ -4,7 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { LazyImage } from "@/components/ui/LazyImage";
 import { useRouter } from "next/navigation";
 import { ChevronDown, Search, SearchX, X } from "lucide-react";
-import { categories, searchProducts, shopHref, type CategoryFilter, type Product } from "@/lib/products";
+import {
+  categories,
+  groupMinPrice,
+  searchListing,
+  shopHref,
+  usedDecorGroups,
+  type CategoryFilter,
+  type GroupFilter,
+  type ListingItem,
+} from "@/lib/products";
 import { ProductTile } from "@/components/ui/ProductCard";
 import { Button, linkCta } from "@/components/ui/Button";
 import { collections, whatsappLink } from "@/lib/content";
@@ -33,43 +42,48 @@ const SORTS: { value: Sort; label: string }[] = [
   { value: "price-desc", label: "Price: high to low" },
 ];
 
-/** "Rs. 1,25,000" -> 125000. Pieces without a price sort last either way. */
-const priceValue = (p: Product) => (p.price ? Number(p.price.replace(/[^0-9]/g, "")) || null : null);
-
-function sortProducts(items: Product[], sort: Sort): Product[] {
+/** Sorts design groups by their lowest size price. */
+function sortItems(items: ListingItem[], sort: Sort): ListingItem[] {
   if (sort === "featured") return items;
   const dir = sort === "price-asc" ? 1 : -1;
-  return [...items].sort((a, b) => {
-    const pa = priceValue(a);
-    const pb = priceValue(b);
-    if (pa === null && pb === null) return 0;
-    if (pa === null) return 1;
-    if (pb === null) return -1;
-    return (pa - pb) * dir;
-  });
+  return [...items].sort((a, b) => (groupMinPrice(a.group) - groupMinPrice(b.group)) * dir);
 }
 
+/** Decors buckets in the dropdown: real buckets first, "All Types" last. */
+const DEFAULT_DECOR_TYPE: GroupFilter = "Daraj";
+const typeOptions: { value: GroupFilter; label: string }[] = [
+  ...usedDecorGroups.map((g) => ({ value: g as GroupFilter, label: g as string })),
+  { value: "All", label: "All Types" },
+];
+
+/** The bucket only reaches the URL on Decors (shopHref enforces it), "All" included. */
+const hrefFor = (category: CategoryFilter, type: GroupFilter, query: string) =>
+  shopHref(category === "All" ? undefined : category, query.trim() || undefined, type);
+
+const itemKey = (item: ListingItem) => `${item.product.slug}:${item.group.key}`;
+
 type Cell =
-  | { kind: "product"; product: Product; className: string }
-  | { kind: "editorial"; index: number; className: string };
+  | { kind: "product"; item: ListingItem; className: string }
+  // `block` is the row number: unique, so it is safe as a React key.
+  | { kind: "editorial"; index: number; block: number; className: string };
 
 /**
  * Editorial rhythm (lg, 6-column grid): three products per row, then a wide
  * lifestyle photo beside a single product, alternating sides.
  */
-function editorialLayout(items: Product[]): Cell[] {
+function editorialLayout(items: ListingItem[]): Cell[] {
   const cells: Cell[] = [];
   let i = 0;
   let block = 0;
   while (i < items.length) {
     for (let k = 0; k < 3 && i < items.length; k++, i++) {
-      cells.push({ kind: "product", product: items[i], className: "lg:col-span-2" });
+      cells.push({ kind: "product", item: items[i], className: "lg:col-span-2" });
     }
     if (i >= items.length) break;
     const index = block % editorials.length;
     const left = block % 2 === 0;
-    const wide = { kind: "editorial" as const, index, className: cn("sm:col-span-2 lg:col-span-3", left ? "lg:col-start-1" : "lg:col-start-4") };
-    const single = { kind: "product" as const, product: items[i++], className: cn("lg:col-span-2 lg:self-start", left ? "lg:col-start-5" : "lg:col-start-1") };
+    const wide = { kind: "editorial" as const, index, block, className: cn("sm:col-span-2 lg:col-span-3", left ? "lg:col-start-1" : "lg:col-start-4") };
+    const single = { kind: "product" as const, item: items[i++], className: cn("lg:col-span-2 lg:self-start", left ? "lg:col-start-5" : "lg:col-start-1") };
     if (left) cells.push(wide, single);
     else cells.push(single, wide);
     block++;
@@ -80,41 +94,52 @@ function editorialLayout(items: Product[]): Cell[] {
 /** Title + intro + simple text tabs, then the product grid. Keeps the URL in sync. */
 export function ShopBrowser({
   initialCategory,
+  initialType = "All",
   initialQuery,
 }: {
   initialCategory: CategoryFilter;
+  initialType?: GroupFilter;
   initialQuery: string;
 }) {
   const router = useRouter();
   const [category, setCategory] = useState<CategoryFilter>(initialCategory);
+  const [type, setType] = useState<GroupFilter>(initialType);
+  const isDecors = category === "Decors";
+  // Entering Decors starts on Daraj; leaving it clears the bucket.
+  const chooseCategory = (c: CategoryFilter) => {
+    if (c === category) return;
+    setCategory(c);
+    setType(c === "Decors" ? DEFAULT_DECOR_TYPE : "All");
+  };
   const [query, setQuery] = useState(initialQuery);
   const [sort, setSort] = useState<Sort>("featured");
 
   // The URL we last wrote ourselves, so our own updates don't echo back.
-  const pushed = useRef(shopHref(initialCategory === "All" ? undefined : initialCategory, initialQuery.trim() || undefined));
+  const pushed = useRef(hrefFor(initialCategory, initialType, initialQuery));
 
   // Follow URL changes from outside (navbar menu, search).
   useEffect(() => {
-    const incoming = shopHref(initialCategory === "All" ? undefined : initialCategory, initialQuery.trim() || undefined);
+    const incoming = hrefFor(initialCategory, initialType, initialQuery);
     if (incoming === pushed.current) return;
     pushed.current = incoming;
     setCategory(initialCategory);
+    setType(initialType);
     setQuery(initialQuery);
-  }, [initialCategory, initialQuery]);
+  }, [initialCategory, initialType, initialQuery]);
 
   useEffect(() => {
-    const href = shopHref(category === "All" ? undefined : category, query.trim() || undefined);
+    const href = hrefFor(category, type, query);
     if (href === pushed.current) return;
     pushed.current = href;
     router.replace(href, { scroll: false });
-  }, [category, query, router]);
+  }, [category, type, query, router]);
 
   const q = query.trim();
-  const results = sortProducts(searchProducts(query, category), sort);
+  const results = sortItems(searchListing(query, category, type), sort);
   const cells: Cell[] =
     category === "All" && !q && sort === "featured"
       ? editorialLayout(results)
-      : results.map((p) => ({ kind: "product", product: p, className: "lg:col-span-2" }));
+      : results.map((item) => ({ kind: "product", item, className: "lg:col-span-2" }));
   const wa = whatsappLink("Hi Nova Decor, I'm looking for a piece I couldn't find on your website.");
   const tabs: CategoryFilter[] = ["All", ...categories];
 
@@ -124,23 +149,33 @@ export function ShopBrowser({
       <div className="grid grid-cols-1 gap-12 pb-16 pt-16 sm:pt-24 lg:grid-cols-12 lg:items-end lg:pb-24 lg:pt-36">
         <div className="lg:col-span-5 lg:col-start-2">
           <h1 className="text-[clamp(1.6rem,2.4vw,2.1rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-ink">{category}</h1>
-          <p className="mt-10 max-w-[46ch] text-[15.5px] leading-[1.6] text-ink">{intro(category)}</p>
-          {q && (
-            <p className="mt-6 flex items-center gap-3 text-[13px] text-muted" aria-live="polite">
-              {results.length} {results.length === 1 ? "result" : "results"} for “{q}”
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                className="inline-flex items-center gap-1 uppercase tracking-[0.04em] text-ink underline-offset-4 hover:underline"
-              >
-                <X size={13} aria-hidden />
-                Clear
-              </button>
-            </p>
-          )}
+          {/* Fixed height (3 lines) so switching collections never moves the grid. */}
+          <p className="mt-10 max-w-[46ch] text-[15.5px] leading-[1.6] text-ink lg:h-[4.8em] lg:overflow-hidden">{intro(category)}</p>
+          {/* Always rendered with a fixed height; empty when no filter is active. */}
+          <p className="mt-6 flex h-5 items-center gap-3 whitespace-nowrap text-[13px] text-muted" aria-live="polite">
+            {(q || (isDecors && type !== "All")) && (
+              <>
+                {results.length} {results.length === 1 ? "piece" : "pieces"}
+                {isDecors && type !== "All" && ` in ${type}`}
+                {q && ` for “${q}”`}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setType("All");
+                  }}
+                  className="inline-flex items-center gap-1 uppercase tracking-[0.04em] text-ink underline-offset-4 hover:underline"
+                >
+                  <X size={13} aria-hidden />
+                  Clear
+                </button>
+              </>
+            )}
+          </p>
         </div>
 
-        <nav aria-label="Filter by category" className="lg:col-span-5 lg:col-start-7 lg:justify-self-end">
+        {/* Fixed width, so the tabs and controls stay put when the Decors type filter appears. */}
+        <nav aria-label="Filter by category" className="lg:col-span-5 lg:col-start-7 lg:w-full lg:justify-self-end xl:w-[480px]">
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[12px] uppercase tracking-[0.04em]">
             {tabs.map((t) => {
               const active = category === t;
@@ -149,7 +184,7 @@ export function ShopBrowser({
                   <button
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setCategory(t)}
+                    onClick={() => chooseCategory(t)}
                     className={cn(
                       "border-b pb-0.5 uppercase tracking-[0.04em] transition-colors",
                       active ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink",
@@ -163,11 +198,11 @@ export function ShopBrowser({
           </ul>
 
           {/* Search, then sort by price to its right */}
-          <div className="mt-8 flex items-end gap-5 sm:gap-8">
+          <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-5 sm:flex-nowrap sm:gap-x-8">
             <form
               role="search"
               onSubmit={(e) => e.preventDefault()}
-              className="flex min-w-0 flex-1 items-center gap-2.5 border-b border-ink/25 pb-2 transition-colors focus-within:border-ink lg:w-[260px] lg:flex-none"
+              className="flex min-w-0 flex-1 basis-full items-center gap-2.5 border-b border-ink/25 pb-2 transition-colors focus-within:border-ink sm:basis-0"
             >
               <Search size={15} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted" />
               <label htmlFor="shop-search" className="sr-only">
@@ -194,6 +229,24 @@ export function ShopBrowser({
               )}
             </form>
 
+            {isDecors && (
+              <label className="relative flex shrink-0 items-center border-b border-ink/25 pb-2 transition-colors focus-within:border-ink hover:border-ink">
+                <span className="sr-only">Filter Decors by type</span>
+                <select
+                  value={type}
+                  onChange={(e) => setType(e.target.value as GroupFilter)}
+                  className="cursor-pointer appearance-none bg-transparent pr-6 text-[12px] uppercase tracking-[0.04em] text-ink focus:outline-none"
+                >
+                  {typeOptions.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={14} strokeWidth={1.8} aria-hidden className="pointer-events-none absolute right-0 top-[3px] text-muted" />
+              </label>
+            )}
+
             <label className="relative flex shrink-0 items-center border-b border-ink/25 pb-2 transition-colors focus-within:border-ink hover:border-ink">
               <span className="sr-only">Sort pieces</span>
               <select
@@ -217,11 +270,11 @@ export function ShopBrowser({
         <ul className="grid grid-cols-1 gap-x-3 gap-y-14 sm:grid-flow-dense sm:grid-cols-2 lg:grid-flow-row lg:grid-cols-6 lg:gap-y-20">
           {cells.map((c) =>
             c.kind === "product" ? (
-              <li key={c.product.slug} className={c.className}>
-                <ProductTile product={c.product} />
+              <li key={itemKey(c.item)} className={c.className}>
+                <ProductTile product={c.item.product} group={c.item.group} />
               </li>
             ) : (
-              <li key={`editorial-${c.index}-${c.className}`} className={c.className}>
+              <li key={`editorial-${c.block}`} className={c.className}>
                 <div className="relative aspect-[5/4] overflow-hidden rounded-card">
                   <LazyImage
                     src={editorials[c.index].src}
@@ -248,6 +301,7 @@ export function ShopBrowser({
               onClick={() => {
                 setQuery("");
                 setCategory("All");
+                setType("All");
               }}
               className={linkCta()}
             >

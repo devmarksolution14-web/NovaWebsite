@@ -104,7 +104,7 @@ export function Statement() {
     <section id="story" aria-labelledby="story-label" className="relative z-10 bg-white py-24 sm:py-32 lg:py-40">
       <Container className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-3 lg:pt-4">
-          <p id="story-label" className="label-dot font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">
+          <p id="story-label" className="font-mono text-[12.5px] uppercase tracking-[0.06em] text-ink">
             Who we are
           </p>
           <LineArt name="FlatPack" className="mt-12 hidden h-28 lg:block" />

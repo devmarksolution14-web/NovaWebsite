@@ -7,7 +7,7 @@ import { Search } from "lucide-react";
 import { Media } from "@/components/ui/Media";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { shopHref } from "@/lib/products";
-import { collections, site } from "@/lib/content";
+import { collections, nepaliSlogans, site } from "@/lib/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const HERO_SOCIAL = site.social.filter(
@@ -141,6 +141,10 @@ export function HomeHero() {
       >
         {/* Same two-line pairing as the section headings: display line + italic serif line.
             Previous version: one line, font-display text-[15px] sm:text-[17px] font-semibold. */}
+        {/* Nepali "made to move" brand line, quiet above the heading */}
+        <p lang="ne" className="font-nepali mb-2 text-[14px] text-white/85 sm:text-[15.5px]">
+          {nepaliSlogans.madeToMove.ne}
+        </p>
         <h1 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] text-white">
           Premium furniture,
           <span className="block font-serif text-[1.15em] font-normal italic leading-[1.05] tracking-[-0.01em]">
